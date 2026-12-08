@@ -1,100 +1,100 @@
 {
-  "master_total_frames": 5909,
-  "master_total_sec": 196.97,
-  "short_total_frames": 1579,
-  "short_total_sec": 52.63,
+  "master_total_frames": 5938,
+  "master_total_sec": 197.93,
+  "short_total_frames": 1518,
+  "short_total_sec": 50.6,
   "master_scenes": [
     {
       "file": "audio/victorinox/victorinox_scene01_in.mp3",
-      "dur": 19.58,
-      "frames": 596
+      "dur": 20.47,
+      "frames": 622
     },
     {
       "file": "audio/victorinox/victorinox_scene02_in.mp3",
-      "dur": 18.55,
-      "frames": 565
+      "dur": 17.9,
+      "frames": 545
     },
     {
       "file": "audio/victorinox/victorinox_scene03_in.mp3",
-      "dur": 15.98,
-      "frames": 488
+      "dur": 14.9,
+      "frames": 455
     },
     {
       "file": "audio/victorinox/victorinox_scene04_in.mp3",
-      "dur": 14.69,
-      "frames": 449
-    },
-    {
-      "file": "audio/victorinox/victorinox_scene05_in.mp3",
-      "dur": 16.66,
-      "frames": 508
-    },
-    {
-      "file": "audio/victorinox/victorinox_scene06_in.mp3",
-      "dur": 16.1,
-      "frames": 491
-    },
-    {
-      "file": "audio/victorinox/victorinox_scene07_in.mp3",
-      "dur": 15.53,
-      "frames": 474
-    },
-    {
-      "file": "audio/victorinox/victorinox_scene08_in.mp3",
-      "dur": 15.46,
-      "frames": 472
-    },
-    {
-      "file": "audio/victorinox/victorinox_scene09_in.mp3",
-      "dur": 15.43,
-      "frames": 471
-    },
-    {
-      "file": "audio/victorinox/victorinox_scene10_in.mp3",
       "dur": 14.59,
       "frames": 446
     },
     {
+      "file": "audio/victorinox/victorinox_scene05_in.mp3",
+      "dur": 17.93,
+      "frames": 546
+    },
+    {
+      "file": "audio/victorinox/victorinox_scene06_in.mp3",
+      "dur": 16.75,
+      "frames": 511
+    },
+    {
+      "file": "audio/victorinox/victorinox_scene07_in.mp3",
+      "dur": 16.34,
+      "frames": 498
+    },
+    {
+      "file": "audio/victorinox/victorinox_scene08_in.mp3",
+      "dur": 16.61,
+      "frames": 506
+    },
+    {
+      "file": "audio/victorinox/victorinox_scene09_in.mp3",
+      "dur": 15.26,
+      "frames": 466
+    },
+    {
+      "file": "audio/victorinox/victorinox_scene10_in.mp3",
+      "dur": 13.08,
+      "frames": 400
+    },
+    {
       "file": "audio/victorinox/victorinox_scene11_in.mp3",
-      "dur": 16.8,
-      "frames": 512
+      "dur": 16.7,
+      "frames": 509
     },
     {
       "file": "audio/victorinox/victorinox_scene12_in.mp3",
-      "dur": 14.3,
-      "frames": 437
+      "dur": 14.18,
+      "frames": 434
     }
   ],
   "short_segments": [
     {
       "file": "audio/victorinox_short/victorinox_short01_in.mp3",
-      "dur": 6.86,
-      "frames": 214
+      "dur": 7.08,
+      "frames": 220
     },
     {
       "file": "audio/victorinox_short/victorinox_short02_in.mp3",
-      "dur": 8.59,
-      "frames": 266
+      "dur": 8.9,
+      "frames": 275
     },
     {
       "file": "audio/victorinox_short/victorinox_short03_in.mp3",
-      "dur": 9.1,
-      "frames": 281
+      "dur": 9.36,
+      "frames": 289
     },
     {
       "file": "audio/victorinox_short/victorinox_short04_in.mp3",
-      "dur": 10.37,
-      "frames": 319
+      "dur": 9.6,
+      "frames": 296
     },
     {
       "file": "audio/victorinox_short/victorinox_short05_in.mp3",
-      "dur": 6.29,
-      "frames": 197
+      "dur": 6.1,
+      "frames": 191
     },
     {
       "file": "audio/victorinox_short/victorinox_short06_in.mp3",
-      "dur": 9.79,
-      "frames": 302
+      "dur": 7.97,
+      "frames": 247
     }
   ]
 }

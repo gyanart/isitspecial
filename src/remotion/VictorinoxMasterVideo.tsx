@@ -6,7 +6,7 @@ import { CaptionBar, CaptionSegment } from "./components/CaptionBar";
 import { DiagramType, Scene3DStage } from "./components/Scene3DStage";
 import { ThreeDSceneMode } from "./components/Victorinox3DCanvas";
 
-export const VICTORINOX_MASTER_VIDEO_DURATION_FRAMES = 5909;
+export const VICTORINOX_MASTER_VIDEO_DURATION_FRAMES = 5938;
 
 interface MasterSceneDef {
   frames: number;
@@ -27,7 +27,7 @@ interface MasterSceneDef {
 
 const SCENES: MasterSceneDef[] = [
   {
-    frames: 596,
+    frames: 622,
     audio: "audio/victorinox/victorinox_scene01_in.mp3",
     threeMode: "hero",
     orbitDir: 1,
@@ -39,12 +39,12 @@ const SCENES: MasterSceneDef[] = [
     cardDesc: "Flown aboard NASA Space Shuttles • 15 tools in 97 grams",
     accent: "emerald",
     captions: [
-      { startFrame: 0, endFrame: 300, text: "Walk into any modern everyday carry forum, and you will find enthusiasts flaunting two hundred and fifty dollar titanium folding knives with ceramic bearings." },
-      { startFrame: 300, endFrame: 590, text: "Yet sitting in the pocket of astronauts and engineers is a forty-two dollar red icon conceived in eighteen ninety-one: the Victorinox Swiss Army Knife." },
+      { startFrame: 0, endFrame: 315, text: "Walk into any modern everyday carry forum, and you will find enthusiasts flaunting two hundred and fifty dollar titanium folding knives with ceramic bearings." },
+      { startFrame: 315, endFrame: 616, text: "Yet sitting in the pocket of astronauts and engineers is a forty-two dollar red icon conceived in eighteen ninety-one: the Victorinox Swiss Army Knife." },
     ],
   },
   {
-    frames: 565,
+    frames: 545,
     audio: "audio/victorinox/victorinox_scene02_in.mp3",
     threeMode: "origin",
     orbitDir: -1,
@@ -56,12 +56,12 @@ const SCENES: MasterSceneDef[] = [
     cardDesc: "Blade, screwdriver, can opener & reamer unified around a single spring",
     accent: "amber",
     captions: [
-      { startFrame: 0, endFrame: 290, text: "In eighteen ninety-one, Swiss master cutler Karl Elsener in Ibach realized Swiss soldiers needed a compact tool built in Switzerland rather than Germany." },
-      { startFrame: 290, endFrame: 560, text: "He engineered a compact folding chassis uniting blade, screwdriver, can opener, and reamer around a single shared spring." },
+      { startFrame: 0, endFrame: 280, text: "In eighteen ninety-one, Swiss master cutler Karl Elsener in Ibach realized Swiss soldiers needed a compact tool built in Switzerland rather than Germany." },
+      { startFrame: 280, endFrame: 540, text: "He engineered a compact folding chassis uniting blade, screwdriver, can opener, and reamer around a single shared spring." },
     ],
   },
   {
-    frames: 488,
+    frames: 455,
     audio: "audio/victorinox/victorinox_scene03_in.mp3",
     threeMode: "museum",
     orbitDir: 1,
@@ -73,12 +73,12 @@ const SCENES: MasterSceneDef[] = [
     cardDesc: "Over 500 million pocket knives produced with timeless ergonomics",
     accent: "emerald",
     captions: [
-      { startFrame: 0, endFrame: 230, text: "Over five hundred million Victorinox pocket knives have been crafted since those early workshops." },
-      { startFrame: 230, endFrame: 482, text: "Today, the classic red Swiss Army Knife sits permanently in New York's Museum of Modern Art and has flown aboard NASA space shuttle missions." },
+      { startFrame: 0, endFrame: 215, text: "Over five hundred million Victorinox pocket knives have been crafted since those early workshops." },
+      { startFrame: 215, endFrame: 450, text: "Today, the classic red Swiss Army Knife sits permanently in New York's Museum of Modern Art and has flown aboard NASA space shuttle missions." },
     ],
   },
   {
-    frames: 449,
+    frames: 446,
     audio: "audio/victorinox/victorinox_scene04_in.mp3",
     threeMode: "flaws",
     orbitDir: -1,
@@ -90,12 +90,12 @@ const SCENES: MasterSceneDef[] = [
     cardDesc: "Soft steel tips twist on screws; brittle steel snaps under pry loads",
     accent: "amber",
     captions: [
-      { startFrame: 0, endFrame: 230, text: "Most cheap hardware store multi-tools fail quickly because every tool is stamped from one soft sheet of generic steel." },
-      { startFrame: 230, endFrame: 444, text: "Put torque on the screwdriver, and the tip twists; cut hardwood, and the edge rolls over immediately." },
+      { startFrame: 0, endFrame: 228, text: "Most cheap hardware store multi-tools fail quickly because every tool is stamped from one soft sheet of generic steel." },
+      { startFrame: 228, endFrame: 441, text: "Put torque on the screwdriver, and the tip twists; cut hardwood, and the edge rolls over immediately." },
     ],
   },
   {
-    frames: 508,
+    frames: 546,
     audio: "audio/victorinox/victorinox_scene05_in.mp3",
     threeMode: "metallurgy",
     orbitDir: 1,
@@ -108,12 +108,12 @@ const SCENES: MasterSceneDef[] = [
     cardDesc: "Each tool receives an independent heat-treatment cycle",
     accent: "emerald",
     captions: [
-      { startFrame: 0, endFrame: 280, text: "Victorinox solves this through differential metallurgy using proprietary martensitic stainless steel alloyed with carbon, chromium, molybdenum, and vanadium." },
-      { startFrame: 280, endFrame: 502, text: "Instead of one uniform hardness, each component is heat-treated for its exact mechanical role." },
+      { startFrame: 0, endFrame: 300, text: "Victorinox solves this through differential metallurgy using proprietary martensitic stainless steel alloyed with carbon, chromium, molybdenum, and vanadium." },
+      { startFrame: 300, endFrame: 540, text: "Instead of one uniform hardness, each component is heat-treated for its exact mechanical role." },
     ],
   },
   {
-    frames: 491,
+    frames: 511,
     audio: "audio/victorinox/victorinox_scene06_in.mp3",
     threeMode: "metallurgy",
     orbitDir: -1,
@@ -126,12 +126,12 @@ const SCENES: MasterSceneDef[] = [
     cardDesc: "Sharpens in 60s on a ceramic mug rim without brittle chipping",
     accent: "emerald",
     captions: [
-      { startFrame: 0, endFrame: 265, text: "The main drop-point blade is tempered to fifty-six Rockwell C, balancing crisp edge retention with toughness so it never shatters under lateral load." },
-      { startFrame: 265, endFrame: 486, text: "Meanwhile, the screwdrivers sit at forty-nine Rockwell to absorb twisting shock without snapping." },
+      { startFrame: 0, endFrame: 276, text: "The main drop-point blade is tempered to fifty-six Rockwell C, balancing crisp edge retention with toughness so it never shatters under lateral load." },
+      { startFrame: 276, endFrame: 505, text: "Meanwhile, the screwdrivers sit at forty-nine Rockwell to absorb twisting shock without snapping." },
     ],
   },
   {
-    frames: 474,
+    frames: 498,
     audio: "audio/victorinox/victorinox_scene07_in.mp3",
     threeMode: "slipjoint",
     orbitDir: 1,
@@ -144,12 +144,12 @@ const SCENES: MasterSceneDef[] = [
     cardDesc: "Continuous cam torque resists pocket lint, mud, and corrosion",
     accent: "sky",
     captions: [
-      { startFrame: 0, endFrame: 240, text: "Look at the open spine, and you discover Karl Elsener's slip-joint kinematics." },
-      { startFrame: 240, endFrame: 468, text: "There are no fragile liner locks, coil springs, or sliding buttons to clog with pocket lint—just full-length steel backsprings applying continuous cam torque." },
+      { startFrame: 0, endFrame: 252, text: "Look at the open spine, and you discover Karl Elsener's slip-joint kinematics." },
+      { startFrame: 252, endFrame: 492, text: "There are no fragile liner locks, coil springs, or sliding buttons to clog with pocket lint—just full-length steel backsprings applying continuous cam torque." },
     ],
   },
   {
-    frames: 472,
+    frames: 506,
     audio: "audio/victorinox/victorinox_scene08_in.mp3",
     threeMode: "exploded",
     orbitDir: -1,
@@ -161,12 +161,12 @@ const SCENES: MasterSceneDef[] = [
     cardDesc: "Zero galvanic corrosion • Rinse with warm water & mineral oil",
     accent: "emerald",
     captions: [
-      { startFrame: 0, endFrame: 250, text: "Solid brass rivets peened through one-point-two millimeter aluminum alloy liners bind the entire ninety-seven gram chassis together." },
-      { startFrame: 250, endFrame: 466, text: "There is zero galvanic corrosion, and rinsing under warm water restores factory snap in seconds." },
+      { startFrame: 0, endFrame: 268, text: "Solid brass rivets peened through one-point-two millimeter aluminum alloy liners bind the entire ninety-seven gram chassis together." },
+      { startFrame: 268, endFrame: 500, text: "There is zero galvanic corrosion, and rinsing under warm water restores factory snap in seconds." },
     ],
   },
   {
-    frames: 471,
+    frames: 466,
     audio: "audio/victorinox/victorinox_scene09_in.mp3",
     threeMode: "hero",
     orbitDir: 1,
@@ -178,12 +178,12 @@ const SCENES: MasterSceneDef[] = [
     cardDesc: "Spring-tensioned micro-scissors & double-cut wood saw included",
     accent: "emerald",
     captions: [
-      { startFrame: 0, endFrame: 235, text: "Inside a pocket footprint just ninety-one millimeters long, the Huntsman packs fifteen genuine tools:" },
-      { startFrame: 235, endFrame: 465, text: "two razor blades, double-cut wood saw, spring-tensioned scissors, bottle and can openers, corkscrew, tweezers, and toothpick." },
+      { startFrame: 0, endFrame: 232, text: "Inside a pocket footprint just ninety-one millimeters long, the Huntsman packs fifteen genuine tools:" },
+      { startFrame: 232, endFrame: 460, text: "two razor blades, double-cut wood saw, spring-tensioned scissors, bottle and can openers, corkscrew, tweezers, and toothpick." },
     ],
   },
   {
-    frames: 446,
+    frames: 400,
     audio: "audio/victorinox/victorinox_scene10_in.mp3",
     threeMode: "flaws",
     orbitDir: -1,
@@ -195,12 +195,12 @@ const SCENES: MasterSceneDef[] = [
     cardDesc: "Not for heavy prying • Glossy Cellidor scales scuff against keys",
     accent: "amber",
     captions: [
-      { startFrame: 0, endFrame: 225, text: "Still, we keep it honest. The non-locking blade is never meant for heavy prying," },
-      { startFrame: 225, endFrame: 440, text: "glossy Cellidor scales scuff easily against house keys, and airport carry-on rules strictly forbid blades in cabin luggage." },
+      { startFrame: 0, endFrame: 202, text: "Still, we keep it honest. The non-locking blade is never meant for heavy prying," },
+      { startFrame: 202, endFrame: 394, text: "glossy Cellidor scales scuff easily against house keys, and airport carry-on rules strictly forbid blades in cabin luggage." },
     ],
   },
   {
-    frames: 512,
+    frames: 509,
     audio: "audio/victorinox/victorinox_scene11_in.mp3",
     threeMode: "cpu",
     orbitDir: 1,
@@ -213,12 +213,12 @@ const SCENES: MasterSceneDef[] = [
     cardDesc: "Zero planned obsolescence • Backed by lifetime factory repair",
     accent: "emerald",
     captions: [
-      { startFrame: 0, endFrame: 255, text: "Compare the economics over twenty years. Cheap eighteen-dollar multi-tools strip rivets and rust out every two years." },
-      { startFrame: 255, endFrame: 506, text: "A single forty-two dollar Victorinox outlasts twenty disposable replacements—costing less than half a cent per task." },
+      { startFrame: 0, endFrame: 254, text: "Compare the economics over twenty years. Cheap eighteen-dollar multi-tools strip rivets and rust out every two years." },
+      { startFrame: 254, endFrame: 503, text: "A single forty-two dollar Victorinox outlasts twenty disposable replacements—costing less than half a cent per task." },
     ],
   },
   {
-    frames: 437,
+    frames: 434,
     audio: "audio/victorinox/victorinox_scene12_in.mp3",
     threeMode: "verdict",
     orbitDir: -1,
@@ -232,8 +232,8 @@ const SCENES: MasterSceneDef[] = [
     accent: "emerald",
     isLastScene: true,
     captions: [
-      { startFrame: 0, endFrame: 235, text: "With differential Swiss steel, zero-failure slip-joint springs, and a legendary lifetime service guarantee," },
-      { startFrame: 235, endFrame: 425, text: "the Victorinox Huntsman earns an authoritative nine point five out of ten. A true Modern Masterpiece." },
+      { startFrame: 0, endFrame: 232, text: "With differential Swiss steel, zero-failure slip-joint springs, and a legendary lifetime service guarantee," },
+      { startFrame: 232, endFrame: 424, text: "the Victorinox Huntsman earns an authoritative nine point five out of ten. A true Modern Masterpiece." },
     ],
   },
 ];

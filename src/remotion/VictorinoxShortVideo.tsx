@@ -10,7 +10,7 @@ import {
 } from "remotion";
 import { ThreeDSceneMode, Victorinox3DCanvas } from "./components/Victorinox3DCanvas";
 
-export const VICTORINOX_SHORT_DURATION_FRAMES = 1579; // 52.63s (< 60s YouTube Shorts limit)
+export const VICTORINOX_SHORT_DURATION_FRAMES = 1518; // 50.60s (< 60s YouTube Shorts limit)
 
 interface ShortSegmentDef {
   frames: number;
@@ -26,7 +26,7 @@ interface ShortSegmentDef {
 
 const SEGMENTS: ShortSegmentDef[] = [
   {
-    frames: 214,
+    frames: 220,
     audio: "audio/victorinox_short/victorinox_short01_in.mp3",
     threeMode: "hero",
     tag: "THE $42 VS $250 PARADOX",
@@ -36,7 +36,7 @@ const SEGMENTS: ShortSegmentDef[] = [
     orbitDir: 1,
   },
   {
-    frames: 266,
+    frames: 275,
     audio: "audio/victorinox_short/victorinox_short02_in.mp3",
     threeMode: "museum",
     tag: "MOMA & NASA HERITAGE",
@@ -46,7 +46,7 @@ const SEGMENTS: ShortSegmentDef[] = [
     orbitDir: -1,
   },
   {
-    frames: 281,
+    frames: 289,
     audio: "audio/victorinox_short/victorinox_short03_in.mp3",
     threeMode: "metallurgy",
     tag: "DIFFERENTIAL METALLURGY",
@@ -56,7 +56,7 @@ const SEGMENTS: ShortSegmentDef[] = [
     orbitDir: 1,
   },
   {
-    frames: 319,
+    frames: 296,
     audio: "audio/victorinox_short/victorinox_short04_in.mp3",
     threeMode: "exploded",
     tag: "3D EXPLODED CHASSIS",
@@ -66,7 +66,7 @@ const SEGMENTS: ShortSegmentDef[] = [
     orbitDir: -1,
   },
   {
-    frames: 197,
+    frames: 191,
     audio: "audio/victorinox_short/victorinox_short05_in.mp3",
     threeMode: "cpu",
     tag: "COST-PER-USE MATH",
@@ -76,7 +76,7 @@ const SEGMENTS: ShortSegmentDef[] = [
     orbitDir: 1,
   },
   {
-    frames: 302,
+    frames: 247,
     audio: "audio/victorinox_short/victorinox_short06_in.mp3",
     threeMode: "verdict",
     tag: "THE SPECIAL INDEX™",

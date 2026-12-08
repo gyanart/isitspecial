@@ -1,8 +1,8 @@
 """
 Audio generation for Victorinox Swiss Army Knife:
-1) Bilingual 45s article Audio Verdict MP3s (en-US-AriaNeural @ -2%, hi-IN-SwaraNeural)
-2) 12-scene 3D Master Video voiceovers (en-IN-NeerjaExpressiveNeural @ +4%)
-3) 6-segment 3D Short Video voiceovers (en-IN-NeerjaExpressiveNeural @ +5%)
+1) Bilingual 45s article Audio Verdict MP3s (en-US-AndrewMultilingualNeural @ -2% / -2Hz, hi-IN-SwaraNeural)
+2) 12-scene 3D Master Video voiceovers (en-US-AndrewMultilingualNeural @ -2% / -2Hz)
+3) 6-segment 3D Short Video voiceovers (en-US-AndrewMultilingualNeural @ +1% / -2Hz)
 Prints exact frame counts @ 30fps using mutagen so Remotion scenes are frame-locked.
 """
 import asyncio
@@ -61,9 +61,18 @@ SHORT_SEGMENTS = [
 ]
 
 
-async def synth(text: str, voice: str, rate: str, out_path: str):
-    comm = edge_tts.Communicate(text, voice, rate=rate)
-    await comm.save(out_path)
+async def synth(text: str, voice: str, rate: str, out_path: str, pitch: str = "+0Hz"):
+    for attempt in range(1, 6):
+        try:
+            comm = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch)
+            await comm.save(out_path)
+            break
+        except Exception as err:
+            if attempt == 5:
+                raise
+            print(f"Retry {attempt}/4 for {out_path} after {err}")
+            await asyncio.sleep(2.0 * attempt)
+    await asyncio.sleep(0.35)
     dur = MP3(out_path).info.length
     frames = math.ceil((dur + PAD_SEC) * FPS)
     return dur, frames
@@ -77,8 +86,8 @@ async def main():
     # 1. Article Verdicts
     en_path = "public/audio/victorinox-swiss-army-knife-verdict-en.mp3"
     hi_path = "public/audio/victorinox-swiss-army-knife-verdict-hi.mp3"
-    d_en, _ = await synth(ARTICLE_VERDICTS["en"], "en-US-AriaNeural", "-2%", en_path)
-    d_hi, _ = await synth(ARTICLE_VERDICTS["hi"], "hi-IN-SwaraNeural", "+0%", hi_path)
+    d_en, _ = await synth(ARTICLE_VERDICTS["en"], "en-US-AndrewMultilingualNeural", "-2%", en_path, "-2Hz")
+    d_hi, _ = await synth(ARTICLE_VERDICTS["hi"], "hi-IN-SwaraNeural", "+0%", hi_path, "+0Hz")
     print(f"Article Verdicts: EN={d_en:.2f}s, HI={d_hi:.2f}s")
 
     # 2. Master Video 12 Scenes
@@ -86,7 +95,7 @@ async def main():
     total_master = 0
     for fname, text in MASTER_SCENES:
         out = os.path.join("public/audio/victorinox", fname)
-        dur, frames = await synth(text, "en-IN-NeerjaExpressiveNeural", "+4%", out)
+        dur, frames = await synth(text, "en-US-AndrewMultilingualNeural", "-2%", out, "-2Hz")
         total_master += frames
         master_meta.append({"file": f"audio/victorinox/{fname}", "dur": round(dur, 2), "frames": frames})
         print(f"Master {fname}: {dur:.2f}s -> {frames} frames")
@@ -96,7 +105,7 @@ async def main():
     total_short = 0
     for fname, text in SHORT_SEGMENTS:
         out = os.path.join("public/audio/victorinox_short", fname)
-        dur, frames = await synth(text, "en-IN-NeerjaExpressiveNeural", "+5%", out)
+        dur, frames = await synth(text, "en-US-AndrewMultilingualNeural", "+1%", out, "-2Hz")
         total_short += frames
         short_meta.append({"file": f"audio/victorinox_short/{fname}", "dur": round(dur, 2), "frames": frames})
         print(f"Short {fname}: {dur:.2f}s -> {frames} frames")
