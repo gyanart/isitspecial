@@ -18,6 +18,8 @@ interface Scene3DStageProps {
   currentImage: string;
   prevImage?: string;
   threeMode?: ThreeDSceneMode;
+  hybridOverlay?: boolean;
+  wireframeOnly?: boolean;
   isLastScene?: boolean;
   fadeDurationFrames?: number;
   orbitDir?: 1 | -1;
@@ -40,6 +42,8 @@ export const Scene3DStage: React.FC<Scene3DStageProps> = ({
   currentImage,
   prevImage,
   threeMode,
+  hybridOverlay = false,
+  wireframeOnly = false,
   isLastScene = false,
   fadeDurationFrames = 22,
   orbitDir = 1,
@@ -108,7 +112,7 @@ export const Scene3DStage: React.FC<Scene3DStageProps> = ({
         overflow: "hidden",
       }}
     >
-      {threeMode ? (
+      {threeMode && !hybridOverlay ? (
         <AbsoluteFill style={{ opacity: currentOpacity }}>
           <Victorinox3DCanvas mode={threeMode} orbitDir={orbitDir} />
         </AbsoluteFill>
@@ -163,7 +167,7 @@ export const Scene3DStage: React.FC<Scene3DStageProps> = ({
                 width: "100%",
                 height: "100%",
                 objectFit: "cover",
-                filter: "contrast(1.06) saturate(1.08)",
+                filter: hybridOverlay ? "contrast(1.06) saturate(1.05) brightness(0.76)" : "contrast(1.06) saturate(1.08)",
               }}
             />
           </AbsoluteFill>
@@ -187,6 +191,13 @@ export const Scene3DStage: React.FC<Scene3DStageProps> = ({
               pointerEvents: "none",
             }}
           />
+
+          {/* 4b. Hybrid 3D WebGL CAD Vector Overlay composited cleanly over real photo */}
+          {threeMode && hybridOverlay && (
+            <AbsoluteFill style={{ opacity: currentOpacity * 0.92, pointerEvents: "none" }}>
+              <Victorinox3DCanvas mode={threeMode} orbitDir={orbitDir} transparentBg wireframeOnly={wireframeOnly} />
+            </AbsoluteFill>
+          )}
         </>
       )}
 

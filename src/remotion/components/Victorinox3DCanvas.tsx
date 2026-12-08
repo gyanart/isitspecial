@@ -17,6 +17,8 @@ export type ThreeDSceneMode =
 interface Victorinox3DCanvasProps {
   mode: ThreeDSceneMode;
   orbitDir?: 1 | -1;
+  transparentBg?: boolean;
+  wireframeOnly?: boolean;
 }
 
 interface KnifeRig {
@@ -456,6 +458,8 @@ function buildKnifeRig(scene: THREE.Scene): KnifeRig {
 export const Victorinox3DCanvas: React.FC<Victorinox3DCanvasProps> = ({
   mode,
   orbitDir = 1,
+  transparentBg = false,
+  wireframeOnly = false,
 }) => {
   const frame = useCurrentFrame();
   const { width, height, durationInFrames } = useVideoConfig();
@@ -472,16 +476,18 @@ export const Victorinox3DCanvas: React.FC<Victorinox3DCanvasProps> = ({
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: transparentBg, powerPreference: "high-performance" });
     renderer.setSize(width, height, false);
     renderer.setPixelRatio(1);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.18;
-    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.enabled = !transparentBg;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x020617);
-    scene.fog = new THREE.FogExp2(0x020617, 0.036);
+    if (!transparentBg) {
+      scene.background = new THREE.Color(0x020617);
+      scene.fog = new THREE.FogExp2(0x020617, 0.036);
+    }
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -493,16 +499,17 @@ export const Victorinox3DCanvas: React.FC<Victorinox3DCanvasProps> = ({
     scene.add(new THREE.AmbientLight(0xdbeafe, 0.35));
     const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
     keyLight.position.set(6, 10, 8);
-    keyLight.castShadow = true;
+    keyLight.castShadow = !transparentBg;
     scene.add(keyLight);
 
     const rimLight = new THREE.DirectionalLight(0x10b981, 1.8);
     rimLight.position.set(-8, 4, -7);
     scene.add(rimLight);
 
-    // Dark Studio Stage Grid & Glowing Rings
+    // Dark Studio Stage Grid & Glowing Rings (hidden when composited over real photography)
     const grid = new THREE.GridHelper(32, 32, 0x10b981, 0x0f172a);
     grid.position.y = -2.6;
+    grid.visible = !transparentBg;
     scene.add(grid);
 
     const ringGroup = new THREE.Group();
@@ -515,16 +522,23 @@ export const Victorinox3DCanvas: React.FC<Victorinox3DCanvasProps> = ({
       r.position.y = -2.58;
       ringGroup.add(r);
     });
+    ringGroup.visible = !transparentBg;
     scene.add(ringGroup);
 
     const rig = buildKnifeRig(scene);
+    if (wireframeOnly) {
+      rig.solidParts.forEach((m) => (m.visible = false));
+      rig.tweezers.visible = false;
+      rig.emblemGroup.visible = false;
+      rig.wireOverlay.visible = true;
+    }
     stateRef.current = { renderer, scene, camera, rig, ringGroup };
 
     return () => {
       renderer.dispose();
       stateRef.current = null;
     };
-  }, [width, height]);
+  }, [width, height, transparentBg, wireframeOnly]);
 
   // Deterministic frame-by-frame 3D state update & synchronous render
   useEffect(() => {
@@ -537,7 +551,7 @@ export const Victorinox3DCanvas: React.FC<Victorinox3DCanvasProps> = ({
 
     // Reset mode visibility defaults
     rig.pedestal.visible = false;
-    rig.wireOverlay.visible = false;
+    rig.wireOverlay.visible = wireframeOnly;
     rig.hrcBars.forEach((b) => (b.visible = false));
     rig.cpuGroup.visible = false;
     rig.forgeLight.intensity = 0;

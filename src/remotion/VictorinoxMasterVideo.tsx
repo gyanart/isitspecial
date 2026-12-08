@@ -11,7 +11,11 @@ export const VICTORINOX_MASTER_VIDEO_DURATION_FRAMES = 5938;
 interface MasterSceneDef {
   frames: number;
   audio: string;
-  threeMode: ThreeDSceneMode;
+  image: string;
+  prevImage?: string;
+  threeMode?: ThreeDSceneMode;
+  hybridOverlay?: boolean;
+  wireframeOnly?: boolean;
   orbitDir: 1 | -1;
   telemetryBadge: string;
   telemetryValue: string;
@@ -26,10 +30,11 @@ interface MasterSceneDef {
 }
 
 const SCENES: MasterSceneDef[] = [
+  // Scene 1: Real Studio Hero Photo (Slate & Walnut macro)
   {
     frames: 622,
     audio: "audio/victorinox/victorinox_scene01_in.mp3",
-    threeMode: "hero",
+    image: "images/victorinox-scene-01-hero.jpg",
     orbitDir: 1,
     telemetryBadge: "THE EDC PARADOX",
     telemetryValue: "$42 vs. $250",
@@ -43,14 +48,19 @@ const SCENES: MasterSceneDef[] = [
       { startFrame: 315, endFrame: 616, text: "Yet sitting in the pocket of astronauts and engineers is a forty-two dollar red icon conceived in eighteen ninety-one: the Victorinox Swiss Army Knife." },
     ],
   },
+  // Scene 2: Hybrid — Real 1890s Swiss Cutler Workbench Photo + Floating 3D CAD Vector Wireframe Knife
   {
     frames: 545,
     audio: "audio/victorinox/victorinox_scene02_in.mp3",
+    image: "images/victorinox-scene-02-origin.jpg",
+    prevImage: "images/victorinox-scene-01-hero.jpg",
     threeMode: "origin",
+    hybridOverlay: true,
+    wireframeOnly: true,
     orbitDir: -1,
     telemetryBadge: "IBACH, SWITZERLAND",
     telemetryValue: "Est. 1891",
-    telemetrySub: "Karl Elsener • Modell 1890",
+    telemetrySub: "Karl Elsener • 3D Blueprint CAD",
     cardTag: "The Origin",
     cardTitle: "Karl Elsener's Swiss Cutler Workshop",
     cardDesc: "Blade, screwdriver, can opener & reamer unified around a single spring",
@@ -60,10 +70,12 @@ const SCENES: MasterSceneDef[] = [
       { startFrame: 280, endFrame: 540, text: "He engineered a compact folding chassis uniting blade, screwdriver, can opener, and reamer around a single shared spring." },
     ],
   },
+  // Scene 3: Real MoMA Museum Vitrine Photo
   {
     frames: 455,
     audio: "audio/victorinox/victorinox_scene03_in.mp3",
-    threeMode: "museum",
+    image: "images/victorinox-scene-03-museum.jpg",
+    prevImage: "images/victorinox-scene-02-origin.jpg",
     orbitDir: 1,
     telemetryBadge: "GLOBAL HERITAGE",
     telemetryValue: "500M+ Crafted",
@@ -77,10 +89,12 @@ const SCENES: MasterSceneDef[] = [
       { startFrame: 215, endFrame: 450, text: "Today, the classic red Swiss Army Knife sits permanently in New York's Museum of Modern Art and has flown aboard NASA space shuttle missions." },
     ],
   },
+  // Scene 4: Real Side-by-Side Comparison Photo (Broken cheap tools vs. Victorinox)
   {
     frames: 446,
     audio: "audio/victorinox/victorinox_scene04_in.mp3",
-    threeMode: "flaws",
+    image: "images/victorinox-scene-04-comparison.jpg",
+    prevImage: "images/victorinox-scene-03-museum.jpg",
     orbitDir: -1,
     telemetryBadge: "STATUS QUO FLAW",
     telemetryValue: "Uniform Steel Fail",
@@ -94,10 +108,12 @@ const SCENES: MasterSceneDef[] = [
       { startFrame: 228, endFrame: 441, text: "Put torque on the screwdriver, and the tip twists; cut hardwood, and the edge rolls over immediately." },
     ],
   },
+  // Scene 5: Real Swiss Forge Heat-Treatment Photo + Animated 3D HUD Hardness Bars
   {
     frames: 546,
     audio: "audio/victorinox/victorinox_scene05_in.mp3",
-    threeMode: "metallurgy",
+    image: "images/victorinox-scene-05-forge.jpg",
+    prevImage: "images/victorinox-scene-04-comparison.jpg",
     orbitDir: 1,
     telemetryBadge: "PROPRIETARY ALLOY",
     telemetryValue: "X55CrMo14",
@@ -112,16 +128,18 @@ const SCENES: MasterSceneDef[] = [
       { startFrame: 300, endFrame: 540, text: "Instead of one uniform hardness, each component is heat-treated for its exact mechanical role." },
     ],
   },
+  // Scene 6: Full-Screen Three.js 3D Metallurgy Animation (Glowing 56 HRC blade + rising 3D HRC columns)
   {
     frames: 511,
     audio: "audio/victorinox/victorinox_scene06_in.mp3",
+    image: "images/victorinox-scene-05-forge.jpg",
     threeMode: "metallurgy",
     orbitDir: -1,
     telemetryBadge: "ROCKWELL C SCALE",
     telemetryValue: "56 HRC vs. 49 HRC",
-    telemetrySub: "Edge retention balanced with shock absorption",
+    telemetrySub: "3D Differential Tempering Model",
     diagramType: "metallurgy",
-    cardTag: "Precision Tempering",
+    cardTag: "3D Precision Tempering",
     cardTitle: "56 HRC Blade • 49 HRC Drivers",
     cardDesc: "Sharpens in 60s on a ceramic mug rim without brittle chipping",
     accent: "emerald",
@@ -130,16 +148,18 @@ const SCENES: MasterSceneDef[] = [
       { startFrame: 276, endFrame: 505, text: "Meanwhile, the screwdrivers sit at forty-nine Rockwell to absorb twisting shock without snapping." },
     ],
   },
+  // Scene 7: Full-Screen Three.js 3D Slip-Joint Kinematics (Animated 0° -> 90° -> 180° blade cycle)
   {
     frames: 498,
     audio: "audio/victorinox/victorinox_scene07_in.mp3",
+    image: "images/victorinox-scene-07-backspring.jpg",
     threeMode: "slipjoint",
     orbitDir: 1,
     telemetryBadge: "1891 KINEMATICS",
     telemetryValue: "Slip-Joint Spine",
-    telemetrySub: "Zero tiny torsion coils or liner locks",
+    telemetrySub: "3D Cam Detent: 0° → 90° → 180°",
     diagramType: "slipjoint",
-    cardTag: "Anti-Fragile Mechanics",
+    cardTag: "3D Mechanical Motion",
     cardTitle: "Full-Length Tempered Backsprings",
     cardDesc: "Continuous cam torque resists pocket lint, mud, and corrosion",
     accent: "sky",
@@ -148,15 +168,17 @@ const SCENES: MasterSceneDef[] = [
       { startFrame: 252, endFrame: 492, text: "There are no fragile liner locks, coil springs, or sliding buttons to clog with pocket lint—just full-length steel backsprings applying continuous cam torque." },
     ],
   },
+  // Scene 8: Full-Screen Three.js 3D Exploded CAD Teardown
   {
     frames: 506,
     audio: "audio/victorinox/victorinox_scene08_in.mp3",
+    image: "images/victorinox-scene-06-exploded.jpg",
     threeMode: "exploded",
     orbitDir: -1,
     telemetryBadge: "CHASSIS ARCHITECTURE",
     telemetryValue: "97 Grams Total",
     telemetrySub: "Solid Brass Rivets + 1.2mm Al Liners",
-    cardTag: "3D Exploded Teardown",
+    cardTag: "3D Exploded CAD",
     cardTitle: "Peened Brass & Aluminum Sandwich",
     cardDesc: "Zero galvanic corrosion • Rinse with warm water & mineral oil",
     accent: "emerald",
@@ -165,14 +187,16 @@ const SCENES: MasterSceneDef[] = [
       { startFrame: 268, endFrame: 500, text: "There is zero galvanic corrosion, and rinsing under warm water restores factory snap in seconds." },
     ],
   },
+  // Scene 9: Real Top-Down Knolling Exploded Disassembly Photo
   {
     frames: 466,
     audio: "audio/victorinox/victorinox_scene09_in.mp3",
-    threeMode: "hero",
+    image: "images/victorinox-scene-06-exploded.jpg",
+    prevImage: "images/victorinox-scene-07-backspring.jpg",
     orbitDir: 1,
     telemetryBadge: "TOOL DENSITY",
     telemetryValue: "15 Tools • 91mm",
-    telemetrySub: "Scissors • Wood Saw • Drivers • Blades",
+    telemetrySub: "Actual Disassembled Knolling Parts",
     cardTag: "Pocket Capability",
     cardTitle: "91 × 26 × 21mm Huntsman Platform",
     cardDesc: "Spring-tensioned micro-scissors & double-cut wood saw included",
@@ -182,10 +206,12 @@ const SCENES: MasterSceneDef[] = [
       { startFrame: 232, endFrame: 460, text: "two razor blades, double-cut wood saw, spring-tensioned scissors, bottle and can openers, corkscrew, tweezers, and toothpick." },
     ],
   },
+  // Scene 10: Real Close-Up Backspring & Brass Rivet Macro Photo
   {
     frames: 400,
     audio: "audio/victorinox/victorinox_scene10_in.mp3",
-    threeMode: "flaws",
+    image: "images/victorinox-scene-07-backspring.jpg",
+    prevImage: "images/victorinox-scene-06-exploded.jpg",
     orbitDir: -1,
     telemetryBadge: "HONEST CAVEATS",
     telemetryValue: "3 Compromises",
@@ -199,16 +225,18 @@ const SCENES: MasterSceneDef[] = [
       { startFrame: 202, endFrame: 394, text: "glossy Cellidor scales scuff easily against house keys, and airport carry-on rules strictly forbid blades in cabin luggage." },
     ],
   },
+  // Scene 11: Full-Screen Three.js 3D Cost-Per-Use Comparison Towers
   {
     frames: 509,
     audio: "audio/victorinox/victorinox_scene11_in.mp3",
+    image: "images/victorinox-scene-04-comparison.jpg",
     threeMode: "cpu",
     orbitDir: 1,
     telemetryBadge: "COST-PER-USE MATH",
     telemetryValue: "< $0.004 / Task",
     telemetrySub: "40-year lifespan vs. 2-year junk",
     diagramType: "cpu",
-    cardTag: "Long-Term Economics",
+    cardTag: "3D Ownership Economics",
     cardTitle: "$42 Heirloom vs. 20 Disposable Tools",
     cardDesc: "Zero planned obsolescence • Backed by lifetime factory repair",
     accent: "emerald",
@@ -217,9 +245,11 @@ const SCENES: MasterSceneDef[] = [
       { startFrame: 254, endFrame: 503, text: "A single forty-two dollar Victorinox outlasts twenty disposable replacements—costing less than half a cent per task." },
     ],
   },
+  // Scene 12: Full-Screen Three.js 3D Verdict Turntable (9.5 / 10 Modern Masterpiece)
   {
     frames: 434,
     audio: "audio/victorinox/victorinox_scene12_in.mp3",
+    image: "images/victorinox-scene-01-hero.jpg",
     threeMode: "verdict",
     orbitDir: -1,
     telemetryBadge: "FINAL VERDICT",
@@ -270,15 +300,18 @@ const SceneWrapper: React.FC<{ scene: MasterSceneDef }> = ({ scene }) => {
     <AbsoluteFill style={{ backgroundColor: "#020617", overflow: "hidden", fontFamily: "Segoe UI, Inter, sans-serif" }}>
       <Audio src={staticFile(scene.audio)} />
       <Scene3DStage
-        currentImage="images/victorinox-scene-01-hero.jpg"
+        currentImage={scene.image}
+        prevImage={scene.prevImage}
         threeMode={scene.threeMode}
+        hybridOverlay={scene.hybridOverlay}
+        wireframeOnly={scene.wireframeOnly}
         orbitDir={scene.orbitDir}
         telemetryBadge={scene.telemetryBadge}
         telemetryValue={scene.telemetryValue}
         telemetrySub={scene.telemetrySub}
         diagramType={scene.diagramType}
         isLastScene={scene.isLastScene}
-        fadeDurationFrames={10}
+        fadeDurationFrames={14}
       />
       <HeaderBadge />
       <AnimatedCard
