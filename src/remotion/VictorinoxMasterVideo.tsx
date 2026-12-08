@@ -4,14 +4,14 @@ import { HeaderBadge } from "./components/HeaderBadge";
 import { AnimatedCard } from "./components/AnimatedCard";
 import { CaptionBar, CaptionSegment } from "./components/CaptionBar";
 import { DiagramType, Scene3DStage } from "./components/Scene3DStage";
+import { ThreeDSceneMode } from "./components/Victorinox3DCanvas";
 
 export const VICTORINOX_MASTER_VIDEO_DURATION_FRAMES = 5909;
 
 interface MasterSceneDef {
   frames: number;
   audio: string;
-  image: string;
-  prevImage?: string;
+  threeMode: ThreeDSceneMode;
   orbitDir: 1 | -1;
   telemetryBadge: string;
   telemetryValue: string;
@@ -29,7 +29,7 @@ const SCENES: MasterSceneDef[] = [
   {
     frames: 596,
     audio: "audio/victorinox/victorinox_scene01_in.mp3",
-    image: "images/victorinox-scene-01-hero.jpg",
+    threeMode: "hero",
     orbitDir: 1,
     telemetryBadge: "THE EDC PARADOX",
     telemetryValue: "$42 vs. $250",
@@ -46,8 +46,7 @@ const SCENES: MasterSceneDef[] = [
   {
     frames: 565,
     audio: "audio/victorinox/victorinox_scene02_in.mp3",
-    image: "images/victorinox-scene-02-origin.jpg",
-    prevImage: "images/victorinox-scene-01-hero.jpg",
+    threeMode: "origin",
     orbitDir: -1,
     telemetryBadge: "IBACH, SWITZERLAND",
     telemetryValue: "Est. 1891",
@@ -64,8 +63,7 @@ const SCENES: MasterSceneDef[] = [
   {
     frames: 488,
     audio: "audio/victorinox/victorinox_scene03_in.mp3",
-    image: "images/victorinox-scene-03-museum.jpg",
-    prevImage: "images/victorinox-scene-02-origin.jpg",
+    threeMode: "museum",
     orbitDir: 1,
     telemetryBadge: "GLOBAL HERITAGE",
     telemetryValue: "500M+ Crafted",
@@ -82,8 +80,7 @@ const SCENES: MasterSceneDef[] = [
   {
     frames: 449,
     audio: "audio/victorinox/victorinox_scene04_in.mp3",
-    image: "images/victorinox-scene-04-comparison.jpg",
-    prevImage: "images/victorinox-scene-03-museum.jpg",
+    threeMode: "flaws",
     orbitDir: -1,
     telemetryBadge: "STATUS QUO FLAW",
     telemetryValue: "Uniform Steel Fail",
@@ -100,8 +97,7 @@ const SCENES: MasterSceneDef[] = [
   {
     frames: 508,
     audio: "audio/victorinox/victorinox_scene05_in.mp3",
-    image: "images/victorinox-scene-05-forge.jpg",
-    prevImage: "images/victorinox-scene-04-comparison.jpg",
+    threeMode: "metallurgy",
     orbitDir: 1,
     telemetryBadge: "PROPRIETARY ALLOY",
     telemetryValue: "X55CrMo14",
@@ -119,8 +115,7 @@ const SCENES: MasterSceneDef[] = [
   {
     frames: 491,
     audio: "audio/victorinox/victorinox_scene06_in.mp3",
-    image: "images/victorinox-scene-06-exploded.jpg",
-    prevImage: "images/victorinox-scene-05-forge.jpg",
+    threeMode: "metallurgy",
     orbitDir: -1,
     telemetryBadge: "ROCKWELL C SCALE",
     telemetryValue: "56 HRC vs. 49 HRC",
@@ -138,8 +133,7 @@ const SCENES: MasterSceneDef[] = [
   {
     frames: 474,
     audio: "audio/victorinox/victorinox_scene07_in.mp3",
-    image: "images/victorinox-scene-07-backspring.jpg",
-    prevImage: "images/victorinox-scene-06-exploded.jpg",
+    threeMode: "slipjoint",
     orbitDir: 1,
     telemetryBadge: "1891 KINEMATICS",
     telemetryValue: "Slip-Joint Spine",
@@ -157,13 +151,12 @@ const SCENES: MasterSceneDef[] = [
   {
     frames: 472,
     audio: "audio/victorinox/victorinox_scene08_in.mp3",
-    image: "images/victorinox-scene-06-exploded.jpg",
-    prevImage: "images/victorinox-scene-07-backspring.jpg",
+    threeMode: "exploded",
     orbitDir: -1,
     telemetryBadge: "CHASSIS ARCHITECTURE",
     telemetryValue: "97 Grams Total",
     telemetrySub: "Solid Brass Rivets + 1.2mm Al Liners",
-    cardTag: "Zero-Seize Construction",
+    cardTag: "3D Exploded Teardown",
     cardTitle: "Peened Brass & Aluminum Sandwich",
     cardDesc: "Zero galvanic corrosion • Rinse with warm water & mineral oil",
     accent: "emerald",
@@ -175,8 +168,7 @@ const SCENES: MasterSceneDef[] = [
   {
     frames: 471,
     audio: "audio/victorinox/victorinox_scene09_in.mp3",
-    image: "images/victorinox-scene-01-hero.jpg",
-    prevImage: "images/victorinox-scene-06-exploded.jpg",
+    threeMode: "hero",
     orbitDir: 1,
     telemetryBadge: "TOOL DENSITY",
     telemetryValue: "15 Tools • 91mm",
@@ -193,8 +185,7 @@ const SCENES: MasterSceneDef[] = [
   {
     frames: 446,
     audio: "audio/victorinox/victorinox_scene10_in.mp3",
-    image: "images/victorinox-scene-07-backspring.jpg",
-    prevImage: "images/victorinox-scene-01-hero.jpg",
+    threeMode: "flaws",
     orbitDir: -1,
     telemetryBadge: "HONEST CAVEATS",
     telemetryValue: "3 Compromises",
@@ -211,8 +202,7 @@ const SCENES: MasterSceneDef[] = [
   {
     frames: 512,
     audio: "audio/victorinox/victorinox_scene11_in.mp3",
-    image: "images/victorinox-scene-04-comparison.jpg",
-    prevImage: "images/victorinox-scene-07-backspring.jpg",
+    threeMode: "cpu",
     orbitDir: 1,
     telemetryBadge: "COST-PER-USE MATH",
     telemetryValue: "< $0.004 / Task",
@@ -230,8 +220,7 @@ const SCENES: MasterSceneDef[] = [
   {
     frames: 437,
     audio: "audio/victorinox/victorinox_scene12_in.mp3",
-    image: "images/victorinox-scene-01-hero.jpg",
-    prevImage: "images/victorinox-scene-04-comparison.jpg",
+    threeMode: "verdict",
     orbitDir: -1,
     telemetryBadge: "FINAL VERDICT",
     telemetryValue: "9.5 / 10",
@@ -281,14 +270,15 @@ const SceneWrapper: React.FC<{ scene: MasterSceneDef }> = ({ scene }) => {
     <AbsoluteFill style={{ backgroundColor: "#020617", overflow: "hidden", fontFamily: "Segoe UI, Inter, sans-serif" }}>
       <Audio src={staticFile(scene.audio)} />
       <Scene3DStage
-        currentImage={scene.image}
-        prevImage={scene.prevImage}
+        currentImage="images/victorinox-scene-01-hero.jpg"
+        threeMode={scene.threeMode}
         orbitDir={scene.orbitDir}
         telemetryBadge={scene.telemetryBadge}
         telemetryValue={scene.telemetryValue}
         telemetrySub={scene.telemetrySub}
         diagramType={scene.diagramType}
         isLastScene={scene.isLastScene}
+        fadeDurationFrames={10}
       />
       <HeaderBadge />
       <AnimatedCard

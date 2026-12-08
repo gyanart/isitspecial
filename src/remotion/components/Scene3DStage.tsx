@@ -10,11 +10,14 @@ import {
   Easing,
 } from "remotion";
 
+import { Victorinox3DCanvas, ThreeDSceneMode } from "./Victorinox3DCanvas";
+
 export type DiagramType = "none" | "metallurgy" | "slipjoint" | "cpu" | "verdict";
 
 interface Scene3DStageProps {
   currentImage: string;
   prevImage?: string;
+  threeMode?: ThreeDSceneMode;
   isLastScene?: boolean;
   fadeDurationFrames?: number;
   orbitDir?: 1 | -1;
@@ -36,6 +39,7 @@ const PARTICLES = [
 export const Scene3DStage: React.FC<Scene3DStageProps> = ({
   currentImage,
   prevImage,
+  threeMode,
   isLastScene = false,
   fadeDurationFrames = 22,
   orbitDir = 1,
@@ -104,79 +108,87 @@ export const Scene3DStage: React.FC<Scene3DStageProps> = ({
         overflow: "hidden",
       }}
     >
-      {/* 1. Seamless Cross-Dissolve Underlay (No Black Dips) */}
-      {prevImage && frame <= fadeDurationFrames + 6 && (
-        <AbsoluteFill>
-          <Img
-            src={staticFile(prevImage)}
+      {threeMode ? (
+        <AbsoluteFill style={{ opacity: currentOpacity }}>
+          <Victorinox3DCanvas mode={threeMode} orbitDir={orbitDir} />
+        </AbsoluteFill>
+      ) : (
+        <>
+          {/* 1. Seamless Cross-Dissolve Underlay (No Black Dips) */}
+          {prevImage && frame <= fadeDurationFrames + 6 && (
+            <AbsoluteFill>
+              <Img
+                src={staticFile(prevImage)}
+                style={{
+                  width: "100%",
+                  height: "100%",
+                  objectFit: "cover",
+                  transform: "scale(1.12)",
+                  filter: "brightness(0.85)",
+                }}
+              />
+            </AbsoluteFill>
+          )}
+
+          {/* 2. Far Depth Layer (Blurred ambient parallax plane) */}
+          <AbsoluteFill
             style={{
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-              transform: "scale(1.12)",
-              filter: "brightness(0.85)",
+              opacity: currentOpacity,
+              transform: `translate3d(${panX * 0.45}px, ${panY * 0.5}px, -110px) scale(${scaleBg * 1.08}) rotateY(${rotateY * 0.6}deg)`,
+              transformOrigin: "center center",
+            }}
+          >
+            <Img
+              src={staticFile(currentImage)}
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                filter: "blur(14px) brightness(0.45) saturate(1.15)",
+              }}
+            />
+          </AbsoluteFill>
+
+          {/* 3. Foreground 3D Tilted Subject Stage */}
+          <AbsoluteFill
+            style={{
+              opacity: currentOpacity,
+              transform: `perspective(1400px) translate3d(${panX}px, ${panY}px, 24px) rotateY(${rotateY}deg) rotateX(${rotateX}deg) scale(${scaleSubject})`,
+              transformOrigin: "center center",
+            }}
+          >
+            <Img
+              src={staticFile(currentImage)}
+              style={{
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                filter: "contrast(1.06) saturate(1.08)",
+              }}
+            />
+          </AbsoluteFill>
+
+          {/* 4. 3D Isometric Perspective Wireframe Floor Grid */}
+          <div
+            style={{
+              position: "absolute",
+              left: "-20%",
+              right: "-20%",
+              bottom: "-12%",
+              height: "52%",
+              opacity: currentOpacity * 0.22,
+              backgroundImage:
+                "linear-gradient(to right, rgba(16,185,129,0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(16,185,129,0.35) 1px, transparent 1px)",
+              backgroundSize: "72px 72px",
+              backgroundPosition: `${frame * 0.6 * orbitDir}px ${frame * 0.4}px`,
+              transform: `perspective(700px) rotateX(68deg) translateY(30px)`,
+              maskImage: "linear-gradient(to top, rgba(0,0,0,0.9), transparent 85%)",
+              WebkitMaskImage: "linear-gradient(to top, rgba(0,0,0,0.9), transparent 85%)",
+              pointerEvents: "none",
             }}
           />
-        </AbsoluteFill>
+        </>
       )}
-
-      {/* 2. Far Depth Layer (Blurred ambient parallax plane) */}
-      <AbsoluteFill
-        style={{
-          opacity: currentOpacity,
-          transform: `translate3d(${panX * 0.45}px, ${panY * 0.5}px, -110px) scale(${scaleBg * 1.08}) rotateY(${rotateY * 0.6}deg)`,
-          transformOrigin: "center center",
-        }}
-      >
-        <Img
-          src={staticFile(currentImage)}
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            filter: "blur(14px) brightness(0.45) saturate(1.15)",
-          }}
-        />
-      </AbsoluteFill>
-
-      {/* 3. Foreground 3D Tilted Subject Stage */}
-      <AbsoluteFill
-        style={{
-          opacity: currentOpacity,
-          transform: `perspective(1400px) translate3d(${panX}px, ${panY}px, 24px) rotateY(${rotateY}deg) rotateX(${rotateX}deg) scale(${scaleSubject})`,
-          transformOrigin: "center center",
-        }}
-      >
-        <Img
-          src={staticFile(currentImage)}
-          style={{
-            width: "100%",
-            height: "100%",
-            objectFit: "cover",
-            filter: "contrast(1.06) saturate(1.08)",
-          }}
-        />
-      </AbsoluteFill>
-
-      {/* 4. 3D Isometric Perspective Wireframe Floor Grid */}
-      <div
-        style={{
-          position: "absolute",
-          left: "-20%",
-          right: "-20%",
-          bottom: "-12%",
-          height: "52%",
-          opacity: currentOpacity * 0.22,
-          backgroundImage:
-            "linear-gradient(to right, rgba(16,185,129,0.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(16,185,129,0.35) 1px, transparent 1px)",
-          backgroundSize: "72px 72px",
-          backgroundPosition: `${frame * 0.6 * orbitDir}px ${frame * 0.4}px`,
-          transform: `perspective(700px) rotateX(68deg) translateY(30px)`,
-          maskImage: "linear-gradient(to top, rgba(0,0,0,0.9), transparent 85%)",
-          WebkitMaskImage: "linear-gradient(to top, rgba(0,0,0,0.9), transparent 85%)",
-          pointerEvents: "none",
-        }}
-      />
 
       {/* 5. Specular Rim-Light Sweep */}
       <AbsoluteFill
