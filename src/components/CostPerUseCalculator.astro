@@ -155,8 +155,8 @@ const isHi = lang === 'hi';
         </h4>
         <p class="text-xs text-zinc-500">
           {isHi 
-            ? `मूल कीमत: ${currencySymbol}${competitorPrice} (हर ${competitorLifespanYears} साल में चटकता है)` 
-            : `Initial price: ${currencySymbol}${competitorPrice} (chips every ${competitorLifespanYears} years)`}
+            ? `मूल कीमत: ${currencySymbol}${competitorPrice} (हर ${competitorLifespanYears} साल में खराब होता है)` 
+            : `Initial price: ${currencySymbol}${competitorPrice} (fails every ${competitorLifespanYears} years)`}
         </p>
       </div>
 
@@ -171,7 +171,7 @@ const isHi = lang === 'hi';
           <span class="text-xs text-zinc-500">/ {unitLabel}</span>
         </div>
         <p class="text-[11px] text-rose-600 font-semibold">
-          <span id="cpu-replacements-needed">7</span> {isHi ? 'बार दोबारा खरीदना पड़ेगा' : 'pots sent to landfill'}
+          <span id="cpu-replacements-needed">7</span> {isHi ? 'दोबारा खरीदना पड़ेगा' : 'sent to landfill'}
         </p>
       </div>
     </div>
@@ -188,8 +188,8 @@ const isHi = lang === 'hi';
         </span>{' '}
         <span id="cpu-insight-text">
           {isHi 
-            ? `20 वर्षों में प्रीमियम बर्तन आपके ${currencySymbol}70 बचाएगा और 6 बर्तन कचरे में जाने से रोकेगा।` 
-            : `Over 20 years, the premium cookware saves you ${currencySymbol}70 in replacements and prevents 6 pots from going to a landfill.`}
+            ? `20 वर्षों में यह टिकाऊ उत्पाद आपके ${currencySymbol}70 बचाएगा और 6 खराब उत्पाद कचरे में जाने से रोकेगा।` 
+            : `Over 20 years, the heirloom option saves you ${currencySymbol}70 in replacements and prevents 6 broken items from going to a landfill.`}
         </span>
       </p>
     </div>
@@ -240,18 +240,18 @@ const isHi = lang === 'hi';
       if (competitorCostEl) competitorCostEl.textContent = `${currencySymbol}${competitorCostPerUse}`;
       if (replacementsEl) {
         replacementsEl.textContent = isHi 
-          ? `${replacementsNeeded} बार रिप्लेसमेंट` 
-          : `${replacementsNeeded} pots bought`;
+          ? `${replacementsNeeded} बार रिप्लेसमेंट —` 
+          : `${replacementsNeeded} bought,`;
       }
 
       if (insightTextEl) {
         if (netSavings > 0) {
           insightTextEl.textContent = isHi
-            ? `${years} वर्षों में प्रीमियम बर्तन आपके ${currencySymbol}${netSavings} बचाएगा और ${replacementsNeeded - 1} बार बर्तन कचरे में जाने से रोकेगा।`
+            ? `${years} वर्षों में यह टिकाऊ उत्पाद आपके ${currencySymbol}${netSavings} बचाएगा और ${replacementsNeeded - 1} खराब उत्पाद कचरे में जाने से रोकेगा।`
             : `Over ${years} years, the heirloom tool saves you ${currencySymbol}${netSavings} in replacements and prevents ${replacementsNeeded - 1} broken items from entering a landfill.`;
         } else {
           insightTextEl.textContent = isHi
-            ? `प्रति ${unitLabel} केवल ${currencySymbol}${productCostPerUse} की लागत में आपको आजीवन चलने वाला हेरिटेज बर्तन मिलता है।`
+            ? `प्रति ${unitLabel} केवल ${currencySymbol}${productCostPerUse} की लागत में आपको आजीवन चलने वाली टिकाऊ गुणवत्ता मिलती है।`
             : `At just ${currencySymbol}${productCostPerUse} per ${unitLabel}, the heirloom gives you authentic commercial durability for pennies per session.`;
         }
       }

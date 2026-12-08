@@ -26,6 +26,9 @@ import { MokaShortVideo, MOKA_SHORT_DURATION_FRAMES } from "./MokaShortVideo";
 import { LodgeMasterVideo, LODGE_MASTER_VIDEO_DURATION_FRAMES } from "./LodgeMasterVideo";
 import { LodgeShortVideo, LODGE_SHORT_DURATION_FRAMES } from "./LodgeShortVideo";
 import { LodgeThumbnail } from "./LodgeThumbnail";
+import { VictorinoxMasterVideo, VICTORINOX_MASTER_VIDEO_DURATION_FRAMES } from "./VictorinoxMasterVideo";
+import { VictorinoxShortVideo, VICTORINOX_SHORT_DURATION_FRAMES } from "./VictorinoxShortVideo";
+import { VictorinoxThumbnail } from "./VictorinoxThumbnail";
 
 
 
@@ -335,6 +338,52 @@ export const Root: React.FC = () => {
       <Composition
         id="LodgeThumbnailKiller"
         component={() => <LodgeThumbnail variant="teflon-killer" />}
+        durationInFrames={1}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+
+      {/* 11. Victorinox Swiss Army Knife 3D Master Video Essay (~3m 17s / 5,909 frames) */}
+      <Composition
+        id="VictorinoxMaster"
+        component={VictorinoxMasterVideo}
+        durationInFrames={VICTORINOX_MASTER_VIDEO_DURATION_FRAMES}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+
+      {/* 12. Victorinox Swiss Army Knife 3D YouTube Short / Reel (9:16 Vertical, 52.63s) */}
+      <Composition
+        id="VictorinoxShort"
+        component={VictorinoxShortVideo}
+        durationInFrames={VICTORINOX_SHORT_DURATION_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+      {/* 13. Victorinox YouTube Thumbnail Compositions */}
+      <Composition
+        id="VictorinoxThumbnailBeat"
+        component={() => <VictorinoxThumbnail variant="it-beat-250" />}
+        durationInFrames={1}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="VictorinoxThumbnailWhy"
+        component={() => <VictorinoxThumbnail variant="why-is-this-42" />}
+        durationInFrames={1}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="VictorinoxThumbnailSwiss"
+        component={() => <VictorinoxThumbnail variant="swiss-secret" />}
         durationInFrames={1}
         fps={30}
         width={1920}

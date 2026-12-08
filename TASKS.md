@@ -29,6 +29,7 @@ $$\mathbf{1, 4, 7, 10, 13, 16, 19, 22, 25, 28}$$
 | **009** | **KitchenAid Artisan 5-Quart Stand Mixer**<br>*(Search: `KitchenAid Artisan Series 5 Quart Tilt Head Stand Mixer`)* | [EN Page](/blog/kitchenaid-stand-mixer)<br>[HI Page](/hi/blog/kitchenaid-stand-mixer) | `16:9`<br>(1920×1080) | `A wide-angle, hyper-realistic commercial studio photograph of a classic glossy Empire Red KitchenAid Artisan 5-quart stand mixer with polished stainless steel bowl on a clean white Italian Carrara marble kitchen countertop, soft natural morning side light, 16:9 banner aspect ratio.` | 🟢 `LIVE` |
 | **010** | **Bialetti Moka Express Stovetop Maker**<br>*(Search: `Bialetti Moka Express Stovetop Coffee Maker 6 Cup`)* | [EN Page](/blog/bialetti-moka-express)<br>[HI Page](/hi/blog/bialetti-moka-express) | `16:9`<br>(1920×1080) | `A wide-angle, hyper-realistic commercial studio photograph of a classic polished silver octagonal eight-sided Bialetti Moka Express stovetop espresso pot resting on an authentic dark cast-iron gas stove grate with a subtle, low blue gas flame underneath, 16:9 banner aspect ratio.` | 🟢 `LIVE` |
 | **000** | **Casio F-91W Digital Watch**<br>*(Search: `Casio F-91W`)* | [EN Page](/blog/casio-f91w-watch-masterpiece)<br>[HI Page](/hi/blog/casio-f91w-watch-masterpiece) | `16:9`<br>(1920×1080) | `A close-up, dramatic commercial studio photograph of a classic black resin Casio F-91W digital watch resting on dark textured slate stone, crisp green LCD display showing 10:58, water droplets on the bezel, soft moody rim lighting, 16:9 banner aspect ratio.` | 🟢 `LIVE` |
+| **011** | **Victorinox Huntsman Swiss Army Knife**<br>*(Search: `Victorinox Huntsman Swiss Army Knife`)* | [EN Page](/blog/victorinox-swiss-army-knife)<br>[HI Page](/hi/blog/victorinox-swiss-army-knife) | `16:9`<br>(1920×1080) | `A hyper-realistic commercial studio photograph of an iconic red Cellidor Victorinox Huntsman 91mm Swiss Army Knife with brushed stainless steel blades fanned out on dark slate and walnut beside steel calipers, 16:9 banner aspect ratio.` | 🟢 `LIVE` |
 
 ---
 
@@ -218,6 +219,23 @@ $$\mathbf{1, 4, 7, 10, 13, 16, 19, 22, 25, 28}$$
 
 ### 🔗 Affiliate Configuration:
 * **Search Keyword:** `Bialetti Moka Express Stovetop Coffee Maker 6 Cup`
+* **Amazon Associate Tag:** `isitspecial-21`
+* **Target Button Label:** `Check Price on Amazon →` / `अमेज़न पर लाइव कीमत देखें →`
+
+---
+
+## 🟢 Task #011: Victorinox Huntsman Swiss Army Knife (Dec 7 Slot)
+
+* **Status:** 🟢 `LIVE` (English & Hindi published, 16:9 WebP hero image + EN/HI audio verdicts + 3D Master & Short videos rendered locally)
+* **Product Search Query:** `Victorinox Huntsman Swiss Army Knife`
+* **Article Links:**
+  * English: [http://localhost:4321/blog/victorinox-swiss-army-knife](http://localhost:4321/blog/victorinox-swiss-army-knife)
+  * Hindi: [http://localhost:4321/hi/blog/victorinox-swiss-army-knife](http://localhost:4321/hi/blog/victorinox-swiss-army-knife)
+* **Image Dimensions:** `16:9` (`1920×1080` px WebP, `< 100 KB`)
+* **Active Image Path:** `public/images/victorinox-swiss-army-knife.webp`
+
+### 🔗 Affiliate Configuration:
+* **Search Keyword:** `Victorinox Huntsman Swiss Army Knife`
 * **Amazon Associate Tag:** `isitspecial-21`
 * **Target Button Label:** `Check Price on Amazon →` / `अमेज़न पर लाइव कीमत देखें →`
 
