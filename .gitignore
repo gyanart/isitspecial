@@ -13,9 +13,12 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# environment variables
+# environment variables & OAuth credentials
 .env
 .env.production
+client_secret.json
+youtube_token.json
+secrets/
 
 # macOS-specific files
 .DS_Store

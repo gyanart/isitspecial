@@ -3,7 +3,8 @@
 > **Product:** Victorinox Huntsman 91mm Swiss Army Knife (1891 Karl Elsener Heritage)  
 > **Special Score:** `9.5 / 10 • Modern Masterpiece`  
 > **Article URL:** https://www.isitspecial.com/blog/victorinox-swiss-army-knife/  
-> **YouTube Status:** 🟡 Ready to Upload (Master 3D 16:9 + Short 9:16 Rendered)
+> **YouTube Video URL:** https://youtu.be/51gfKOe5w-Q (ID: `51gfKOe5w-Q`)  
+> **YouTube Status:** 🟢 Uploaded (Unlisted — attach Thumbnail & flip to Public) • 🟡 Short Ready to Upload
 
 ---
 
@@ -46,17 +47,17 @@ Here is the definitive 3D engineering teardown of Victorinox's differential X55C
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ⏱️ CHAPTER TIMESTAMPS:
 0:00 - The $250 Titanium EDC Paradox
-0:20 - 1891 Origin: Karl Elsener in Ibach, Switzerland
+0:21 - 1891 Origin: Karl Elsener in Ibach, Switzerland
 0:39 - 500 Million Crafted, MoMA & NASA Heritage
-0:55 - Why Uniform-Hardness Budget Multi-Tools Fail
-1:10 - X55CrMo14 Martensitic Alloy Metallurgy
+0:54 - Why Uniform-Hardness Budget Multi-Tools Fail
+1:09 - X55CrMo14 Martensitic Alloy Metallurgy
 1:27 - Differential Tempering: 56 HRC vs. 49 HRC
-1:43 - Slip-Joint Backsprings: Zero Locks to Jam
-1:59 - Solid Brass Rivets & 1.2mm Aluminum Liners
-2:15 - 15 Genuine Tools in a 97g 91mm Chassis
-2:30 - Unvarnished Flaws: Non-Locking, Cellidor & TSA
-2:45 - 20-Year Cost-Per-Use: Under $0.004 Per Task
-3:02 - The Special Score & Verdict (9.5 / 10 Modern Masterpiece)
+1:44 - Slip-Joint Backsprings: Zero Locks to Jam
+2:01 - Solid Brass Rivets & 1.2mm Aluminum Liners
+2:18 - 15 Genuine Tools in a 97g 91mm Chassis
+2:33 - Unvarnished Flaws: Non-Locking, Cellidor & TSA
+2:46 - 20-Year Cost-Per-Use: Under $0.004 Per Task
+3:03 - The Special Score & Verdict (9.5 / 10 Modern Masterpiece)
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 📊 THE SPECIAL INDEX™ VERDICT:
