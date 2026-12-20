@@ -517,28 +517,29 @@ Before any batch is committed or pushed to production:
 
 ---
 
-### 11.3 Strict Visual Cleanliness & Cinematic Standards (Both Formats)
+### 11.3 Strict Visual Cleanliness & Interactive Motion Standards (Both Formats)
 
-To ensure every video matches the high-end industrial design aesthetic of `isitspecial.com`, these visual rules are **strict and non-negotiable**:
+To ensure every video feels cinematic, kinetic, and engaging—never static or slide-show-like—these engineering and animation rules are **strict and non-negotiable**:
 
 1. **🎙️ Voiceover Identity Standard:**
-   * **Voice Model:** Always use **Indian English Female Voiceover (`en-IN-NeerjaExpressiveNeural`)** via Edge-TTS / Microsoft Azure Neural.
-   * **Pacing:** `rate="+4%"` for the 4-minute master video essay; `rate="+5%"` for the 1-minute vertical short.
-2. **❌ NO Bottom Horizontal Progress Lines:**
+   * **Voice Model:** Use **English Male Multilingual Voiceover (`en-US-AndrewMultilingualNeural`)** (`rate="-2%"`, `pitch="-2Hz"` for Master & EN verdict; `rate="+1%"`, `pitch="-2Hz"` for Shorts) and **`hi-IN-SwaraNeural`** (`rate="+0%"`) for Hindi verdicts via Edge-TTS / Microsoft Azure Neural.
+2. **⚡ Zero Static Scenes (Continuous Motion & Micro-Interactions Mandatory):**
+   * **No Static Stills:** Never hold a plain photo with only slow zoom/pan. Every photo-backed beat MUST layer active visual interactions via `KineticAnnotationOverlay` (`callouts` animated SVG pointer lines + pulsing radar target rings pointing at physical hardware parts, plus `showScanner={true}` X-ray optical sweep on cutaway/engineering beats) and `hybridOverlay` WebGL wireframe meshes.
+   * **Actuated Three.js Mechanics:** In `[Slug]3DCanvas.tsx`, continuously animate real mechanical motion timed to narration (exploded layers separating, clutches clamping, latches clicking, flames/sparks, acoustic sound-wave rings, thermal IR bounce pulses, camera punch-in transitions, and rising 3D telemetry columns).
+   * **Word-Highlighted Synchronized Captions (`CaptionBar`):** Progressive word-by-word karaoke highlighting keeps pacing active and scannable across both 16:9 Master and 9:16 Short formats.
+   * **Live HUD Telemetry & Animated Graphs:** Pair `Scene3DStage` top-right equalizer telemetry with right-center spring-animated custom diagrams (hardness/decay meters, kinematics state nodes, ownership economics bars, and final Special Index scorecard).
+   * **Short-Form Pattern Interrupts (9:16):** Insert rapid visual transitions every `1.5–2.5s` inside Shorts segments (callout popups, animated metric badges, wireframe flashes, 3D orbit kicks).
+3. **❌ NO Bottom Horizontal Progress Lines:**
    * Never render horizontal timeline bars moving left-to-right across the bottom of the screen (`ProgressBar` must return `null`).
-   * Clean cinematic framing must remain unobstructed.
-3. **❌ NO Scene Numbers or On-Screen Timers:**
+4. **❌ NO Scene Numbers or On-Screen Timers:**
    * Never display `"Scene 1/12"` or on-screen elapsed seconds counters. The narrative must flow like a documentary, not a classroom presentation.
-4. **✅ Seamless Optical Cross-Dissolve (Zero Black Screen Dips):**
-   * New images must blend in transparently directly on top of the preceding image.
-   * The architecture uses a two-layer container: Layer A underneath holds `prevImage` at 100% opacity, while Layer B holds `currentImage` interpolating opacity from `0` to `1` over frames `0..22`.
+5. **✅ Seamless Optical Cross-Dissolve (Zero Black Screen Dips):**
+   * New images must blend in transparently directly on top of the preceding image (Layer A holds `prevImage` at 100% opacity, Layer B interpolates `currentImage` from `0` to `1` over frames `0..22`).
    * **Only the very final scene of the entire video essay fades to black.** Intermediate scenes must never dip or cut to black.
-5. **✅ Synchronized Verbatim Closed Captions:**
-   * Captions must match the voiceover text verbatim, formatted in bold sans-serif with subtle text shadows and frosted backdrops (`rgba(2, 6, 23, 0.85)`).
 6. **✅ Dynamic HUD Telemetry Cards:**
-   * Display real, verified physical data points (e.g. `1.5 - 2.0 Bar`, `205 W/m·K`, `32,768 Hz`, `$0.003 / Day`, `9.1 / 10 True Gem`).
+   * Display real, verified physical data points (e.g. `1.5 - 2.0 Bar`, `154°F @ 6h`, `106 dB/mW`, `~$0.01 / Brew`, `9.4 / 10 True Gem`).
 7. **✅ Pre-Bundle Before Rendering:**
-   * Always run `npx remotion bundle src/remotion/index.ts --bundle-cache` before `remotion render` or `remotion still` on Windows to eliminate Chrome launch connection timeouts.
+   * Always run `npx remotion bundle src/remotion/index.ts --bundle-cache` before `remotion render` or `remotion still` on Windows (and pass `--gl=angle --timeout=90000` if cold-starting Chrome).
 
 ---
 

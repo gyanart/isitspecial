@@ -18,6 +18,7 @@ interface CaptionBarProps {
   bottom?: number;
   left?: number;
   maxWidth?: number;
+  wordHighlight?: boolean;
 }
 
 export const CaptionBar: React.FC<CaptionBarProps> = ({
@@ -25,9 +26,10 @@ export const CaptionBar: React.FC<CaptionBarProps> = ({
   bottom = 38,
   left = 64,
   maxWidth = 1200,
+  wordHighlight = true,
 }) => {
   const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
+  const { fps } = useVideoConfig();
 
   // Find currently active caption segment
   const activeSegment = captions.find(
@@ -69,6 +71,18 @@ export const CaptionBar: React.FC<CaptionBarProps> = ({
   if (opacity <= 0.01) {
     return null;
   }
+
+  const words = activeSegment.text.split(/\s+/);
+  const activeWordIdx = wordHighlight
+    ? Math.floor(
+        interpolate(
+          frame,
+          [activeSegment.startFrame, Math.max(activeSegment.startFrame + 1, activeSegment.endFrame - 4)],
+          [0, words.length],
+          { extrapolateLeft: "clamp", extrapolateRight: "clamp" }
+        )
+      )
+    : words.length;
 
   return (
     <div
@@ -113,18 +127,36 @@ export const CaptionBar: React.FC<CaptionBarProps> = ({
         CC
       </div>
 
-      {/* Synchronized Voiceover Caption Text */}
+      {/* Synchronized Word-Highlighted Voiceover Caption Text */}
       <span
         style={{
-          fontSize: 22,
+          fontSize: 21,
           fontWeight: 600,
           color: "#f8fafc",
           letterSpacing: "0.01em",
-          lineHeight: 1.3,
+          lineHeight: 1.32,
           textShadow: "0 2px 4px rgba(0,0,0,0.6)",
         }}
       >
-        "{activeSegment.text}"
+        "
+        {words.map((w, idx) => {
+          const isCurrent = wordHighlight && idx === activeWordIdx;
+          const isSpoken = !wordHighlight || idx < activeWordIdx;
+          return (
+            <span
+              key={idx}
+              style={{
+                color: isCurrent ? "#6ee7b7" : isSpoken ? "#ffffff" : "#94a3b8",
+                fontWeight: isCurrent ? 800 : 600,
+                textShadow: isCurrent ? "0 0 12px rgba(16,185,129,0.55)" : undefined,
+              }}
+            >
+              {w}
+              {idx < words.length - 1 ? " " : ""}
+            </span>
+          );
+        })}
+        "
       </span>
     </div>
   );

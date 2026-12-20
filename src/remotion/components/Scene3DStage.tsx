@@ -11,6 +11,9 @@ import {
 } from "remotion";
 
 import { Victorinox3DCanvas, ThreeDSceneMode } from "./Victorinox3DCanvas";
+import { CalloutPoint, KineticAnnotationOverlay } from "./KineticAnnotationOverlay";
+
+export type { CalloutPoint };
 
 export type DiagramType = "none" | "metallurgy" | "slipjoint" | "cpu" | "verdict";
 
@@ -29,15 +32,23 @@ interface Scene3DStageProps {
   telemetrySub: string;
   diagramType?: DiagramType;
   renderCustomDiagram?: (diagSpring: number) => React.ReactNode;
+  callouts?: CalloutPoint[];
+  showScanner?: boolean;
+  scannerColor?: string;
+  zoomPunch?: number;
 }
 
 const PARTICLES = [
-  { x: 14, y: 24, size: 6, speed: 0.7, phase: 0.0 },
-  { x: 28, y: 68, size: 8, speed: 0.5, phase: 1.2 },
-  { x: 46, y: 18, size: 5, speed: 0.9, phase: 2.4 },
-  { x: 64, y: 74, size: 7, speed: 0.6, phase: 0.8 },
-  { x: 78, y: 34, size: 9, speed: 0.4, phase: 1.9 },
-  { x: 88, y: 58, size: 6, speed: 0.8, phase: 3.1 },
+  { x: 10, y: 20, size: 6, speed: 0.7, phase: 0.0 },
+  { x: 22, y: 68, size: 8, speed: 0.5, phase: 1.2 },
+  { x: 38, y: 18, size: 5, speed: 0.9, phase: 2.4 },
+  { x: 54, y: 74, size: 7, speed: 0.6, phase: 0.8 },
+  { x: 68, y: 34, size: 9, speed: 0.4, phase: 1.9 },
+  { x: 82, y: 58, size: 6, speed: 0.8, phase: 3.1 },
+  { x: 91, y: 22, size: 5, speed: 1.0, phase: 0.5 },
+  { x: 42, y: 48, size: 4, speed: 0.85, phase: 2.1 },
+  { x: 75, y: 80, size: 6, speed: 0.55, phase: 1.6 },
+  { x: 17, y: 44, size: 7, speed: 0.65, phase: 3.8 },
 ];
 
 export const Scene3DStage: React.FC<Scene3DStageProps> = ({
@@ -55,6 +66,10 @@ export const Scene3DStage: React.FC<Scene3DStageProps> = ({
   telemetrySub,
   diagramType = "none",
   renderCustomDiagram,
+  callouts,
+  showScanner = false,
+  scannerColor = "#10b981",
+  zoomPunch = 0,
 }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
@@ -79,8 +94,8 @@ export const Scene3DStage: React.FC<Scene3DStageProps> = ({
   const progress = frame / Math.max(1, durationInFrames);
   const rotateY = interpolate(progress, [0, 1], [-4.5 * orbitDir, 4.5 * orbitDir]);
   const rotateX = interpolate(progress, [0, 1], [2.4, -2.0]);
-  const scaleBg = interpolate(progress, [0, 1], [1.14, 1.23]);
-  const scaleSubject = interpolate(progress, [0, 1], [1.06, 1.15]);
+  const scaleBg = interpolate(progress, [0, 1], [1.14, 1.23 + zoomPunch * 0.08]);
+  const scaleSubject = interpolate(progress, [0, 1], [1.06, 1.15 + zoomPunch * 0.12]);
   const panX = interpolate(progress, [0, 1], [28 * orbitDir, -34 * orbitDir]);
   const panY = Math.sin(progress * Math.PI) * -12;
 
@@ -241,7 +256,7 @@ export const Scene3DStage: React.FC<Scene3DStageProps> = ({
         })}
       </AbsoluteFill>
 
-      {/* 7. Cinematic Vignette */}
+      {/* 7. Cinematic Vignette & Optional Kinetic Callouts / Scanner */}
       <AbsoluteFill
         style={{
           background:
@@ -249,6 +264,13 @@ export const Scene3DStage: React.FC<Scene3DStageProps> = ({
           pointerEvents: "none",
         }}
       />
+      {(showScanner || (callouts && callouts.length > 0)) && (
+        <KineticAnnotationOverlay
+          callouts={callouts}
+          showScanner={showScanner}
+          scannerColor={scannerColor}
+        />
+      )}
 
       {/* 8. 3D Floating Telemetry HUD Card (Top-Right) */}
       <div
@@ -269,27 +291,46 @@ export const Scene3DStage: React.FC<Scene3DStageProps> = ({
           fontFamily: "Segoe UI, Inter, sans-serif",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-          <div
-            style={{
-              width: 9,
-              height: 9,
-              borderRadius: "50%",
-              backgroundColor: "#10b981",
-              boxShadow: "0 0 10px #10b981",
-            }}
-          />
-          <span
-            style={{
-              fontSize: 12,
-              fontWeight: 800,
-              letterSpacing: "0.14em",
-              textTransform: "uppercase",
-              color: "#6ee7b7",
-            }}
-          >
-            {telemetryBadge}
-          </span>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, marginBottom: 6 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <div
+              style={{
+                width: 9,
+                height: 9,
+                borderRadius: "50%",
+                backgroundColor: "#10b981",
+                boxShadow: "0 0 10px #10b981",
+              }}
+            />
+            <span
+              style={{
+                fontSize: 12,
+                fontWeight: 800,
+                letterSpacing: "0.14em",
+                textTransform: "uppercase",
+                color: "#6ee7b7",
+              }}
+            >
+              {telemetryBadge}
+            </span>
+          </div>
+          {/* Live Micro-Equalizer Bars */}
+          <div style={{ display: "flex", alignItems: "flex-end", gap: 3, height: 14 }}>
+            {[0, 1, 2, 3, 4, 5].map((b) => {
+              const h = 4 + Math.abs(Math.sin(frame * 0.22 + b * 0.9)) * 10;
+              return (
+                <div
+                  key={b}
+                  style={{
+                    width: 2.5,
+                    height: h,
+                    borderRadius: 2,
+                    backgroundColor: b % 2 === 0 ? "#10b981" : "#34d399",
+                  }}
+                />
+              );
+            })}
+          </div>
         </div>
         <div
           style={{
