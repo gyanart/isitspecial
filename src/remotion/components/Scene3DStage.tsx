@@ -18,6 +18,7 @@ interface Scene3DStageProps {
   currentImage: string;
   prevImage?: string;
   threeMode?: ThreeDSceneMode;
+  customCanvas?: React.ReactNode;
   hybridOverlay?: boolean;
   wireframeOnly?: boolean;
   isLastScene?: boolean;
@@ -27,6 +28,7 @@ interface Scene3DStageProps {
   telemetryValue: string;
   telemetrySub: string;
   diagramType?: DiagramType;
+  renderCustomDiagram?: (diagSpring: number) => React.ReactNode;
 }
 
 const PARTICLES = [
@@ -42,6 +44,7 @@ export const Scene3DStage: React.FC<Scene3DStageProps> = ({
   currentImage,
   prevImage,
   threeMode,
+  customCanvas,
   hybridOverlay = false,
   wireframeOnly = false,
   isLastScene = false,
@@ -51,6 +54,7 @@ export const Scene3DStage: React.FC<Scene3DStageProps> = ({
   telemetryValue,
   telemetrySub,
   diagramType = "none",
+  renderCustomDiagram,
 }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
@@ -112,9 +116,9 @@ export const Scene3DStage: React.FC<Scene3DStageProps> = ({
         overflow: "hidden",
       }}
     >
-      {threeMode && !hybridOverlay ? (
+      {(threeMode || customCanvas) && !hybridOverlay ? (
         <AbsoluteFill style={{ opacity: currentOpacity }}>
-          <Victorinox3DCanvas mode={threeMode} orbitDir={orbitDir} />
+          {customCanvas ?? <Victorinox3DCanvas mode={threeMode!} orbitDir={orbitDir} />}
         </AbsoluteFill>
       ) : (
         <>
@@ -193,9 +197,11 @@ export const Scene3DStage: React.FC<Scene3DStageProps> = ({
           />
 
           {/* 4b. Hybrid 3D WebGL CAD Vector Overlay composited cleanly over real photo */}
-          {threeMode && hybridOverlay && (
+          {(threeMode || customCanvas) && hybridOverlay && (
             <AbsoluteFill style={{ opacity: currentOpacity * 0.92, pointerEvents: "none" }}>
-              <Victorinox3DCanvas mode={threeMode} orbitDir={orbitDir} transparentBg wireframeOnly={wireframeOnly} />
+              {customCanvas ?? (
+                <Victorinox3DCanvas mode={threeMode!} orbitDir={orbitDir} transparentBg wireframeOnly={wireframeOnly} />
+              )}
             </AbsoluteFill>
           )}
         </>
@@ -309,7 +315,7 @@ export const Scene3DStage: React.FC<Scene3DStageProps> = ({
       </div>
 
       {/* 9. Optional 3D Engineering Cutaway / Data Overlay (Right-Center) */}
-      {diagramType !== "none" && (
+      {(diagramType !== "none" || renderCustomDiagram) && (
         <div
           style={{
             position: "absolute",
@@ -328,7 +334,8 @@ export const Scene3DStage: React.FC<Scene3DStageProps> = ({
             fontFamily: "Segoe UI, Inter, sans-serif",
           }}
         >
-          {diagramType === "metallurgy" && (
+          {renderCustomDiagram ? renderCustomDiagram(diagSpring) : null}
+          {!renderCustomDiagram && diagramType === "metallurgy" && (
             <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
               <div style={{ fontSize: 13, fontWeight: 800, color: "#34d399", letterSpacing: "0.12em", textTransform: "uppercase" }}>
                 X55CrMo14 Differential Hardness
@@ -360,7 +367,7 @@ export const Scene3DStage: React.FC<Scene3DStageProps> = ({
             </div>
           )}
 
-          {diagramType === "slipjoint" && (
+          {!renderCustomDiagram && diagramType === "slipjoint" && (
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               <div style={{ fontSize: 13, fontWeight: 800, color: "#38bdf8", letterSpacing: "0.12em", textTransform: "uppercase" }}>
                 Slip-Joint Cam Kinematics
@@ -390,7 +397,7 @@ export const Scene3DStage: React.FC<Scene3DStageProps> = ({
             </div>
           )}
 
-          {diagramType === "cpu" && (
+          {!renderCustomDiagram && diagramType === "cpu" && (
             <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
               <div style={{ fontSize: 13, fontWeight: 800, color: "#fbbf24", letterSpacing: "0.12em", textTransform: "uppercase" }}>
                 20-Year Ownership Economics (5x / wk)
@@ -415,7 +422,7 @@ export const Scene3DStage: React.FC<Scene3DStageProps> = ({
             </div>
           )}
 
-          {diagramType === "verdict" && (
+          {!renderCustomDiagram && diagramType === "verdict" && (
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 18 }}>
               <div>
                 <div style={{ fontSize: 12, fontWeight: 800, color: "#6ee7b7", letterSpacing: "0.14em", textTransform: "uppercase" }}>

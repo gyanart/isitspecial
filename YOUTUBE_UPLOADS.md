@@ -19,6 +19,8 @@ In accordance with our **Dual-Format Video Mandate** in [`PLAYBOOK.md`](PLAYBOOK
 | **04** | **Bialetti Moka Express** | `9.1 / 10` | `public/videos/moka_express_master_video_1080p.mp4` (3m 34s) | `public/videos/moka_express_shorts_1080x1920.mp4` (58.2s) | [`youtube/04_bialetti_moka_express.md`](youtube/04_bialetti_moka_express.md) | 🟢 **Scheduled** ([`9Jj35L0J3pA`](https://youtu.be/9Jj35L0J3pA)) • Short Ready |
 | **05** | **Lodge Cast Iron Skillet** | `9.2 / 10` | `public/videos/lodge_cast_iron_master_video_1080p.mp4` (4m 05s) | `public/videos/lodge_cast_iron_shorts_1080x1920.mp4` (57.14s) | [`youtube/05_lodge_cast_iron_skillet.md`](youtube/05_lodge_cast_iron_skillet.md) | 🟡 **Ready to Upload** |
 | **06** | **Victorinox Swiss Army Knife** | `9.5 / 10` | `public/videos/victorinox_master_video_1080p.mp4` (3m 18s) | `public/videos/victorinox_shorts_1080x1920.mp4` (50.6s) | [`youtube/06_victorinox_swiss_army_knife.md`](youtube/06_victorinox_swiss_army_knife.md) | 🟢 **Uploaded (Unlisted)** ([`51gfKOe5w-Q`](https://youtu.be/51gfKOe5w-Q)) • Short Ready |
+| **07** | **Zojirushi Vacuum Mug (`SM-KHE48`)** | `9.4 / 10` | `public/videos/zojirushi_master_video_1080p.mp4` (4m 29s) | `public/videos/zojirushi_shorts_1080x1920.mp4` (53.93s) | [`youtube/07_zojirushi_vacuum_mug.md`](youtube/07_zojirushi_vacuum_mug.md) | 🟡 **Ready to Upload** |
+| **08** | **Sony MDR-7506 Headphones** | `9.3 / 10` | `public/videos/sony-mdr-7506-headphones_master_video_1080p.mp4` (4m 25s) | `public/videos/sony-mdr-7506-headphones_shorts_1080x1920.mp4` (49.1s) | [`youtube/08_sony_mdr_7506_headphones.md`](youtube/08_sony_mdr_7506_headphones.md) | 🟡 **Ready to Upload** |
 
 ---
 
@@ -32,6 +34,8 @@ Whenever you want to upload a video to YouTube, simply open the corresponding Ma
 * 🇮🇹 **[04. Bialetti Moka Express](youtube/04_bialetti_moka_express.md)**
 * 🍳 **[05. Lodge Cast Iron Skillet](youtube/05_lodge_cast_iron_skillet.md)**
 * 🔪 **[06. Victorinox Swiss Army Knife](youtube/06_victorinox_swiss_army_knife.md)**
+* 🫖 **[07. Zojirushi Stainless Vacuum Mug](youtube/07_zojirushi_vacuum_mug.md)**
+* 🎧 **[08. Sony MDR-7506 Studio Headphones](youtube/08_sony_mdr_7506_headphones.md)**
 
 ---
 

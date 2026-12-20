@@ -29,6 +29,12 @@ import { LodgeThumbnail } from "./LodgeThumbnail";
 import { VictorinoxMasterVideo, VICTORINOX_MASTER_VIDEO_DURATION_FRAMES } from "./VictorinoxMasterVideo";
 import { VictorinoxShortVideo, VICTORINOX_SHORT_DURATION_FRAMES } from "./VictorinoxShortVideo";
 import { VictorinoxThumbnail } from "./VictorinoxThumbnail";
+import { ZojirushiMasterVideo, ZOJIRUSHI_MASTER_VIDEO_DURATION_FRAMES } from "./ZojirushiMasterVideo";
+import { ZojirushiShortVideo, ZOJIRUSHI_SHORT_DURATION_FRAMES } from "./ZojirushiShortVideo";
+import { ZojirushiThumbnail } from "./ZojirushiThumbnail";
+import { SonyMDRMasterVideo, SONY_MDR_MASTER_VIDEO_DURATION_FRAMES } from "./SonyMDRMasterVideo";
+import { SonyMDRShortVideo, SONY_MDR_SHORT_DURATION_FRAMES } from "./SonyMDRShortVideo";
+import { SonyMDRThumbnail } from "./SonyMDRThumbnail";
 
 
 
@@ -384,6 +390,98 @@ export const Root: React.FC = () => {
       <Composition
         id="VictorinoxThumbnailSwiss"
         component={() => <VictorinoxThumbnail variant="swiss-secret" />}
+        durationInFrames={1}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+
+      {/* 14. Zojirushi Stainless Vacuum Mug 3D Master Video Essay */}
+      <Composition
+        id="ZojirushiMaster"
+        component={ZojirushiMasterVideo}
+        durationInFrames={ZOJIRUSHI_MASTER_VIDEO_DURATION_FRAMES}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+
+      {/* 15. Zojirushi Stainless Vacuum Mug 3D YouTube Short (9:16 Vertical, < 60s) */}
+      <Composition
+        id="ZojirushiShort"
+        component={ZojirushiShortVideo}
+        durationInFrames={ZOJIRUSHI_SHORT_DURATION_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+      {/* 16. Zojirushi YouTube Thumbnail Compositions */}
+      <Composition
+        id="ZojirushiThumbnailBeat"
+        component={() => <ZojirushiThumbnail variant="it-beat-150" />}
+        durationInFrames={1}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="ZojirushiThumbnailWhy"
+        component={() => <ZojirushiThumbnail variant="why-is-this-35" />}
+        durationInFrames={1}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="ZojirushiThumbnailCopper"
+        component={() => <ZojirushiThumbnail variant="copper-secret" />}
+        durationInFrames={1}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+
+      {/* 17. Sony MDR-7506 Studio Headphones 3D Master Video Essay */}
+      <Composition
+        id="SonyMDRMaster"
+        component={SonyMDRMasterVideo}
+        durationInFrames={SONY_MDR_MASTER_VIDEO_DURATION_FRAMES}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+
+      {/* 18. Sony MDR-7506 Studio Headphones 3D YouTube Short (9:16 Vertical, < 60s) */}
+      <Composition
+        id="SonyMDRShort"
+        component={SonyMDRShortVideo}
+        durationInFrames={SONY_MDR_SHORT_DURATION_FRAMES}
+        fps={30}
+        width={1080}
+        height={1920}
+      />
+
+      {/* 19. Sony MDR-7506 YouTube Thumbnail Compositions */}
+      <Composition
+        id="SonyMDRThumbnailBeat"
+        component={() => <SonyMDRThumbnail variant="it-beat-550" />}
+        durationInFrames={1}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="SonyMDRThumbnailWhy"
+        component={() => <SonyMDRThumbnail variant="why-is-this-99" />}
+        durationInFrames={1}
+        fps={30}
+        width={1920}
+        height={1080}
+      />
+      <Composition
+        id="SonyMDRThumbnailScrews"
+        component={() => <SonyMDRThumbnail variant="four-screws" />}
         durationInFrames={1}
         fps={30}
         width={1920}

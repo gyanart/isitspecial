@@ -1,0 +1,100 @@
+{
+  "master_total_frames": 8070,
+  "master_total_sec": 269.0,
+  "short_total_frames": 1618,
+  "short_total_sec": 53.93,
+  "master_scenes": [
+    {
+      "file": "audio/zojirushi/zojirushi_scene01_in.mp3",
+      "dur": 25.9,
+      "frames": 785
+    },
+    {
+      "file": "audio/zojirushi/zojirushi_scene02_in.mp3",
+      "dur": 24.79,
+      "frames": 752
+    },
+    {
+      "file": "audio/zojirushi/zojirushi_scene03_in.mp3",
+      "dur": 21.79,
+      "frames": 662
+    },
+    {
+      "file": "audio/zojirushi/zojirushi_scene04_in.mp3",
+      "dur": 21.62,
+      "frames": 657
+    },
+    {
+      "file": "audio/zojirushi/zojirushi_scene05_in.mp3",
+      "dur": 20.11,
+      "frames": 611
+    },
+    {
+      "file": "audio/zojirushi/zojirushi_scene06_in.mp3",
+      "dur": 22.34,
+      "frames": 678
+    },
+    {
+      "file": "audio/zojirushi/zojirushi_scene07_in.mp3",
+      "dur": 23.04,
+      "frames": 699
+    },
+    {
+      "file": "audio/zojirushi/zojirushi_scene08_in.mp3",
+      "dur": 22.37,
+      "frames": 679
+    },
+    {
+      "file": "audio/zojirushi/zojirushi_scene09_in.mp3",
+      "dur": 19.87,
+      "frames": 604
+    },
+    {
+      "file": "audio/zojirushi/zojirushi_scene10_in.mp3",
+      "dur": 23.74,
+      "frames": 720
+    },
+    {
+      "file": "audio/zojirushi/zojirushi_scene11_in.mp3",
+      "dur": 20.4,
+      "frames": 620
+    },
+    {
+      "file": "audio/zojirushi/zojirushi_scene12_in.mp3",
+      "dur": 19.82,
+      "frames": 603
+    }
+  ],
+  "short_segments": [
+    {
+      "file": "audio/zojirushi_short/zojirushi_short01_in.mp3",
+      "dur": 5.88,
+      "frames": 184
+    },
+    {
+      "file": "audio/zojirushi_short/zojirushi_short02_in.mp3",
+      "dur": 10.51,
+      "frames": 323
+    },
+    {
+      "file": "audio/zojirushi_short/zojirushi_short03_in.mp3",
+      "dur": 10.82,
+      "frames": 333
+    },
+    {
+      "file": "audio/zojirushi_short/zojirushi_short04_in.mp3",
+      "dur": 10.27,
+      "frames": 316
+    },
+    {
+      "file": "audio/zojirushi_short/zojirushi_short05_in.mp3",
+      "dur": 7.63,
+      "frames": 237
+    },
+    {
+      "file": "audio/zojirushi_short/zojirushi_short06_in.mp3",
+      "dur": 7.22,
+      "frames": 225
+    }
+  ]
+}

@@ -30,6 +30,12 @@ $$\mathbf{1, 4, 7, 10, 13, 16, 19, 22, 25, 28}$$
 | **010** | **Bialetti Moka Express Stovetop Maker**<br>*(Search: `Bialetti Moka Express Stovetop Coffee Maker 6 Cup`)* | [EN Page](/blog/bialetti-moka-express)<br>[HI Page](/hi/blog/bialetti-moka-express) | `16:9`<br>(1920×1080) | `A wide-angle, hyper-realistic commercial studio photograph of a classic polished silver octagonal eight-sided Bialetti Moka Express stovetop espresso pot resting on an authentic dark cast-iron gas stove grate with a subtle, low blue gas flame underneath, 16:9 banner aspect ratio.` | 🟢 `LIVE` |
 | **000** | **Casio F-91W Digital Watch**<br>*(Search: `Casio F-91W`)* | [EN Page](/blog/casio-f91w-watch-masterpiece)<br>[HI Page](/hi/blog/casio-f91w-watch-masterpiece) | `16:9`<br>(1920×1080) | `A close-up, dramatic commercial studio photograph of a classic black resin Casio F-91W digital watch resting on dark textured slate stone, crisp green LCD display showing 10:58, water droplets on the bezel, soft moody rim lighting, 16:9 banner aspect ratio.` | 🟢 `LIVE` |
 | **011** | **Victorinox Huntsman Swiss Army Knife**<br>*(Search: `Victorinox Huntsman Swiss Army Knife`)* | [EN Page](/blog/victorinox-swiss-army-knife)<br>[HI Page](/hi/blog/victorinox-swiss-army-knife) | `16:9`<br>(1920×1080) | `A hyper-realistic commercial studio photograph of an iconic red Cellidor Victorinox Huntsman 91mm Swiss Army Knife with brushed stainless steel blades fanned out on dark slate and walnut beside steel calipers, 16:9 banner aspect ratio.` | 🟢 `LIVE` |
+| **012** | **Zojirushi Stainless Vacuum Mug (`SM-KHE48`)**<br>*(Search: `Zojirushi SM-KHE48 Stainless Mug` • Dec 10 Slot)* | [EN Page](/blog/zojirushi-vacuum-mug)<br>[HI Page](/hi/blog/zojirushi-vacuum-mug) | `16:9`<br>(1920×1080) | `Sleek matte black Zojirushi SM-KHE48 stainless vacuum travel mug on dark honed slate and walnut beside steaming coffee and a powered-off smart mug, 16:9 banner aspect ratio.` | 🟢 `LIVE` |
+| **013** | **Sony MDR-7506 Studio Monitor Headphones**<br>*(Search: `Sony MDR-7506 Professional Studio Headphones` • Dec 16 Slot)* | [EN Page](/blog/sony-mdr-7506-headphones)<br>[HI Page](/hi/blog/sony-mdr-7506-headphones) | `16:9`<br>(1920×1080) | `Black Sony MDR-7506 professional studio monitor headphones with coiled cable and gold 1/4-inch jack on dark honed slate beside a broadcast microphone, 16:9 banner aspect ratio.` | 🟢 `LIVE` |
+| **014** | **rOtring 600 Mechanical Pencil (0.5mm)**<br>*(Search: `rOtring 600 Mechanical Pencil 0.5mm` • Dec 22 Slot)* | *(Scheduled Dec 22)* | `16:9`<br>(1920×1080) | `Macro studio photograph of a matte black hexagonal brass rOtring 600 mechanical pencil with red anodized ring and knurled grip resting diagonally on architectural drafting vellum beside brass dividers, 16:9 banner aspect ratio.` | ⚪ `QUEUED` |
+| **015** | **Zippo Windproof Classic Brushed Brass Lighter**<br>*(Search: `Zippo Brushed Brass Windproof Lighter` • Dec 25 Slot)* | *(Scheduled Dec 25)* | `16:9`<br>(1920×1080) | `Dramatic studio photograph of an open brushed solid brass Zippo 1932 windproof lighter revealing its 16-hole chimney and warm flame on dark slate beside a ferrocerium flint wheel, 16:9 banner aspect ratio.` | ⚪ `QUEUED` |
+| **016** | **Apple AirPods Max Wireless Over-Ear Headphones**<br>*(Search: `Apple AirPods Max Wireless Headphones` • Dec 28 Slot)* | *(Scheduled Dec 28)* | `16:9`<br>(1920×1080) | `Editorial comparison studio photograph of space-grey Apple AirPods Max anodized aluminum headphones on brushed concrete beside precision micro-screwdrivers and studio reference headphones, 16:9 banner aspect ratio.` | ⚪ `QUEUED` |
+| **017** | **Pyrex Borosilicate Glass Measuring Cup (Vintage vs Soda-Lime)**<br>*(Search: `Borosilicate Glass Measuring Cup` • Jan 1 Slot)* | *(Scheduled Jan 1)* | `16:9`<br>(1920×1080) | `High-contrast laboratory-kitchen studio photograph of a vintage blue-logo borosilicate glass measuring cup holding amber thermal fluid under polarized stress light on dark walnut, 16:9 banner aspect ratio.` | ⚪ `QUEUED` |
 
 ---
 
@@ -238,6 +244,76 @@ $$\mathbf{1, 4, 7, 10, 13, 16, 19, 22, 25, 28}$$
 * **Search Keyword:** `Victorinox Huntsman Swiss Army Knife`
 * **Amazon Associate Tag:** `isitspecial-21`
 * **Target Button Label:** `Check Price on Amazon →` / `अमेज़न पर लाइव कीमत देखें →`
+
+---
+
+## 🟢 Task #012: Zojirushi Stainless Vacuum Mug (SM-KHE48 / SM-ZA48 — Dec 10 Slot)
+
+* **Status:** 🟢 `LIVE` (English & Hindi published, 16:9 WebP hero image + EN/HI audio verdicts + hybrid 3D Master & Short videos rendered locally)
+* **Product Search Query:** `Zojirushi SM-KHE48 Stainless Mug`
+* **Article Links:**
+  * English: [http://localhost:4321/blog/zojirushi-vacuum-mug](http://localhost:4321/blog/zojirushi-vacuum-mug)
+  * Hindi: [http://localhost:4321/hi/blog/zojirushi-vacuum-mug](http://localhost:4321/hi/blog/zojirushi-vacuum-mug)
+* **Image Dimensions:** `16:9` (`1920×1080` px WebP, `< 100 KB`)
+* **Active Image Path:** `public/images/zojirushi-vacuum-mug.webp`
+
+### 🔗 Affiliate Configuration:
+* **Search Keyword:** `Zojirushi SM-KHE48 Stainless Mug`
+* **Amazon Associate Tag:** `isitspecial-21`
+* **Target Button Label:** `Check Price on Amazon →` / `अमेज़न पर लाइव कीमत देखें →`
+
+---
+
+## 🟢 Task #013: Sony MDR-7506 Professional Studio Headphones (Dec 16 Slot)
+
+* **Status:** 🟢 `LIVE` (English & Hindi published, 16:9 WebP hero image + EN/HI audio verdicts + hybrid 3D Master & Short videos rendered locally)
+* **Product Search Query:** `Sony MDR-7506 Professional Studio Headphones`
+* **Article Links:**
+  * English: [http://localhost:4321/blog/sony-mdr-7506-headphones](http://localhost:4321/blog/sony-mdr-7506-headphones)
+  * Hindi: [http://localhost:4321/hi/blog/sony-mdr-7506-headphones](http://localhost:4321/hi/blog/sony-mdr-7506-headphones)
+* **Image Dimensions:** `16:9` (`1920×1080` px WebP, `< 100 KB`)
+* **Active Image Path:** `public/images/sony-mdr-7506-headphones.webp`
+
+### 🔗 Affiliate Configuration:
+* **Search Keyword:** `Sony MDR-7506 Professional Studio Headphones`
+* **Amazon Associate Tag:** `isitspecial-21`
+* **Target Button Label:** `Check Price on Amazon →` / `अमेज़न पर लाइव कीमत देखें →`
+
+---
+
+## ⚪ Task #014: rOtring 600 Mechanical Pencil 0.5mm (Dec 22 Slot)
+
+* **Status:** ⚪ `QUEUED` (Scheduled `2026-12-22 09:00 IST` — Everyday Curiosities)
+* **Product Search Query:** `rOtring 600 Mechanical Pencil 0.5mm`
+* **Target Slug:** `rotring-600-mechanical-pencil`
+* **Amazon Associate Tag:** `isitspecial-21`
+
+---
+
+## ⚪ Task #015: Zippo Windproof Classic Brushed Brass Lighter (Dec 25 Slot)
+
+* **Status:** ⚪ `QUEUED` (Scheduled `2026-12-25 09:00 IST` — Craft & Design)
+* **Product Search Query:** `Zippo Brushed Brass Windproof Lighter`
+* **Target Slug:** `zippo-windproof-brass-lighter`
+* **Amazon Associate Tag:** `isitspecial-21`
+
+---
+
+## ⚪ Task #016: Apple AirPods Max Over-Ear Headphones (Dec 28 Slot)
+
+* **Status:** ⚪ `QUEUED` (Scheduled `2026-12-28 09:00 IST` — Hype vs. Reality)
+* **Product Search Query:** `Apple AirPods Max`
+* **Target Slug:** `apple-airpods-max-hype`
+* **Amazon Associate Tag:** `isitspecial-21`
+
+---
+
+## ⚪ Task #017: Pyrex Borosilicate Glass Measuring Cup (Jan 1 Slot)
+
+* **Status:** ⚪ `QUEUED` (Scheduled `2027-01-01 09:00 IST` — Everyday Curiosities)
+* **Product Search Query:** `Borosilicate Glass Measuring Cup`
+* **Target Slug:** `pyrex-borosilicate-glassware`
+* **Amazon Associate Tag:** `isitspecial-21`
 
 ---
 

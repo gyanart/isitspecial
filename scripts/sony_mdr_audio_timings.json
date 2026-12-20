@@ -1,0 +1,100 @@
+{
+  "master_total_frames": 7961,
+  "master_total_sec": 265.37,
+  "short_total_frames": 1472,
+  "short_total_sec": 49.07,
+  "master_scenes": [
+    {
+      "file": "audio/sony_mdr/sony_mdr_scene01_in.mp3",
+      "dur": 26.86,
+      "frames": 814
+    },
+    {
+      "file": "audio/sony_mdr/sony_mdr_scene02_in.mp3",
+      "dur": 20.62,
+      "frames": 626
+    },
+    {
+      "file": "audio/sony_mdr/sony_mdr_scene03_in.mp3",
+      "dur": 18.77,
+      "frames": 571
+    },
+    {
+      "file": "audio/sony_mdr/sony_mdr_scene04_in.mp3",
+      "dur": 23.28,
+      "frames": 706
+    },
+    {
+      "file": "audio/sony_mdr/sony_mdr_scene05_in.mp3",
+      "dur": 21.58,
+      "frames": 655
+    },
+    {
+      "file": "audio/sony_mdr/sony_mdr_scene06_in.mp3",
+      "dur": 22.34,
+      "frames": 678
+    },
+    {
+      "file": "audio/sony_mdr/sony_mdr_scene07_in.mp3",
+      "dur": 19.75,
+      "frames": 601
+    },
+    {
+      "file": "audio/sony_mdr/sony_mdr_scene08_in.mp3",
+      "dur": 19.73,
+      "frames": 600
+    },
+    {
+      "file": "audio/sony_mdr/sony_mdr_scene09_in.mp3",
+      "dur": 24.43,
+      "frames": 741
+    },
+    {
+      "file": "audio/sony_mdr/sony_mdr_scene10_in.mp3",
+      "dur": 21.29,
+      "frames": 647
+    },
+    {
+      "file": "audio/sony_mdr/sony_mdr_scene11_in.mp3",
+      "dur": 24.02,
+      "frames": 729
+    },
+    {
+      "file": "audio/sony_mdr/sony_mdr_scene12_in.mp3",
+      "dur": 19.49,
+      "frames": 593
+    }
+  ],
+  "short_segments": [
+    {
+      "file": "audio/sony_mdr_short/sony_mdr_short01_in.mp3",
+      "dur": 7.56,
+      "frames": 235
+    },
+    {
+      "file": "audio/sony_mdr_short/sony_mdr_short02_in.mp3",
+      "dur": 8.78,
+      "frames": 272
+    },
+    {
+      "file": "audio/sony_mdr_short/sony_mdr_short03_in.mp3",
+      "dur": 8.88,
+      "frames": 274
+    },
+    {
+      "file": "audio/sony_mdr_short/sony_mdr_short04_in.mp3",
+      "dur": 8.52,
+      "frames": 264
+    },
+    {
+      "file": "audio/sony_mdr_short/sony_mdr_short05_in.mp3",
+      "dur": 7.66,
+      "frames": 238
+    },
+    {
+      "file": "audio/sony_mdr_short/sony_mdr_short06_in.mp3",
+      "dur": 6.05,
+      "frames": 189
+    }
+  ]
+}
